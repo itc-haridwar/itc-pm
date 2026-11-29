@@ -109,6 +109,10 @@ a{color:inherit}
 .pt-kids span.on{color:#d9f7ff;border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
 .pt-kids span.on::before{background:var(--ok);opacity:1;box-shadow:0 0 6px var(--ok)}
 .pt-tile[data-state="check"] .pt-st{opacity:.6}
+/* 4.4 · admin: ⟳ Update / ⤒ Upload a tab's HTML straight from its tile */
+.pt-up{order:2;margin-left:auto;position:relative;z-index:5;display:inline-flex;align-items:center;gap:6px;font:800 10px/1 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;padding:8px 11px;border-radius:999px;color:#fff;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--c) 65%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px -10px var(--c);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s;-webkit-tap-highlight-color:transparent}
+.pt-up:hover,.pt-up:focus-visible{background:color-mix(in srgb,var(--c) 45%,transparent);outline:none}.pt-up:active{transform:scale(.94)}
+@media(max-width:640px){.pt-up{padding:7px 9px;font-size:9.5px}}
 .pt-add{appearance:none;font:inherit;text-align:left;cursor:pointer;border-style:dashed!important;background:rgba(255,255,255,.02)!important;align-items:flex-start}
 .pt-add .pt-name{font-size:22px}
 .pt-empty{grid-column:1/-1;color:var(--mut);font-size:13px;padding:22px 4px}
@@ -323,7 +327,7 @@ html[data-tfx="full"] .pt-kick::before{transform-origin:0 50%;animation:fx-kick 
     <div class="pt-sec-r"><span id="pt-hint">Tap a module to open it</span><button class="pt-btn pt-arr" id="pt-arrange" type="button" hidden>⚙ Arrange tabs</button></div></div>
   <section class="pt-grid" id="pt-grid" aria-label="Modules"></section>
 
-  <footer class="pt-foot"><span>Portal 4.3 · one site, one Firebase, one sign-in for all modules</span><span class="pt-foot-r"><button type="button" class="pt-fxb" id="pt-fxb" title="3D → Lite → Off (same switch as the PM pages)">✦ Effects</button><a href="./pm-login.html">PM sign-in</a></span></footer>
+  <footer class="pt-foot"><span>Portal 4.4 · one site, one Firebase, one sign-in for all modules</span><span class="pt-foot-r"><button type="button" class="pt-fxb" id="pt-fxb" title="3D → Lite → Off (same switch as the PM pages)">✦ Effects</button><a href="./pm-login.html">PM sign-in</a></span></footer>
 </div>
 
 <div class="pt-sheet" id="pt-sheet" hidden>
@@ -847,7 +851,7 @@ window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', 
   var D = document, grid = D.getElementById('pt-grid'), I = window.PORTAL_ICONS;
   var S = { cfg: null, files: {}, uploads: {}, upLoaded: false, signed: null, admin: false, group: null, pending: null };
   var status = {};
-  window.__portal = { status: status, version: '4.3', user: undefined };
+  window.__portal = { status: status, version: '4.4', user: undefined };
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(html, ms){ var t = D.getElementById('pt-toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(t.__h); t.__h = setTimeout(function(){ t.classList.remove('on'); }, ms || 4200); }
   window.__ptToast = toast;
@@ -915,6 +919,12 @@ window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', 
       return n ? (r ? r + ' of ' + n + ' ready' : s === 'check' ? '…' : 'Coming soon') : 'Empty'; }
     return s === 'live' ? '● Live' : s === 'ready' ? 'Ready' : s === 'check' ? '…' : 'Coming soon';
   }
+  function upBtn(t, isGroup){
+    // 4.4 · admin only: load a new HTML for this tab here (Firebase, behind the sign-in) — also for a tab that opens a GitHub page now
+    if(!S.admin || isGroup || t.live) return '';
+    var up = !!S.uploads[t.key], lbl = up || leafTarget(t) ? '⟳ Update' : '⤒ Upload';
+    return '<span class="pt-up" role="button" tabindex="0" data-up="' + esc(t.key) + '" title="' + esc(lbl.slice(2) + ' the HTML of ' + t.name + ' (admin)') + '" aria-label="' + esc(lbl.slice(2) + ' ' + t.name + ' HTML') + '">' + lbl + '</span>';
+  }
   function tileHtml(t, i, isGroup, parent){
     var s = isGroup ? tileState(t) : leafState(t);
     var a = '<a class="pt-tile' + (isGroup ? ' pt-group' : '') + '" data-key="' + esc(t.key) + '" data-state="' + s + '" data-type="' + (isGroup ? 'group' : 'page') + '"' +
@@ -925,7 +935,7 @@ window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', 
     return a + '<div class="pt-row"><span class="pt-no">' + no + '</span><span class="pt-st">' + stLabel(t, s) + '</span></div>' +
       '<div class="pt-ico" aria-hidden="true" data-icon="' + esc(I[t.icon] ? t.icon : 'dot') + '"><i class="pt-ic">' + svg(t.icon) + '</i></div><div class="pt-name">' + esc(t.name) + '</div>' +
       '<div class="pt-desc">' + esc(isGroup ? groupDesc(t) : t.desc || '') + '</div>' + kids +
-      '<div class="pt-go">' + (isGroup ? 'Open · ' + t.children.length + ' tab' + (t.children.length === 1 ? '' : 's') : s === 'soon' ? 'Not uploaded yet' : 'Open') + '</div>' + FXL + '</a>';
+      '<div class="pt-go">' + (isGroup ? 'Open · ' + t.children.length + ' tab' + (t.children.length === 1 ? '' : 's') : s === 'soon' ? 'Not uploaded yet' : 'Open') + upBtn(t, isGroup) + '</div>' + FXL + '</a>';
   }
   function count(){
     var c = { live: 0, ready: 0, check: 0, soon: 0 };
@@ -1019,7 +1029,10 @@ window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', 
     setTimeout(function(){ location.href = './' + target; }, 260);
   }
   grid.addEventListener('pointermove', function(e){ var a = e.target.closest && e.target.closest('.pt-tile'); if(!a) return; var r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  function goUp(k){ location.href = './view.html?t=' + encodeURIComponent(k) + '&load=1'; }
+  grid.addEventListener('keydown', function(e){ var u = e.target.closest && e.target.closest('[data-up]'); if(u && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); goUp(u.getAttribute('data-up')); } }, true);
   grid.addEventListener('click', function(e){
+    var up = e.target.closest && e.target.closest('[data-up]'); if(up){ e.preventDefault(); e.stopPropagation(); goUp(up.getAttribute('data-up')); return; }
     var add = e.target.closest && e.target.closest('[data-add]'); if(add){ e.preventDefault(); if(window.__ptEditor) window.__ptEditor.open(add.getAttribute('data-add'), true); return; }
     var a = e.target.closest && e.target.closest('.pt-tile'); if(!a) return;
     var f = find(a.getAttribute('data-key')); if(!f) return;
@@ -1031,7 +1044,7 @@ window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', 
     if(S.signed === false && window.__ptAsk){ window.__ptAsk(null, x.name, x.key); return; }       // sign in here first, then it opens (an uploaded HTML is known only after sign-in)
     if(!target){
       var fd = FX(); if(fd) fd.deny(a);
-      if(S.admin) toast('<b>' + esc(x.name) + '</b> has nothing to open yet. <a href="./view.html?t=' + esc(x.key) + '">Upload its HTML now ›</a> — or put <code>' + esc(fileOf(x)) + '</code> on GitHub.', 7000);
+      if(S.admin) toast('<b>' + esc(x.name) + '</b> has nothing to open yet. <a href="./view.html?t=' + esc(x.key) + '&load=1">Upload its HTML now ›</a> — or put <code>' + esc(fileOf(x)) + '</code> on GitHub.', 7000);
       else toast('<b>' + esc(x.name) + '</b> is not ready yet' + (st === 'check' ? ' — still checking.' : '. An admin uploads its page.'));
       return;
     }

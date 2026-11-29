@@ -124,6 +124,12 @@ function supported(){ return typeof CompressionStream === 'function' && typeof D
 
 // ── which tab: view.html?t=<id> ──
 const KEY = String(new URLSearchParams(location.search).get('t') || '').toLowerCase();
+const AUTOLOAD = new URLSearchParams(location.search).get('load') === '1';      // 4.4: ⟳ Update on a home-page tile opens the loader straight away
+function autoLoad(){
+  if(!AUTOLOAD || V.autoLoaded || !M || !M.admin) return; V.autoLoaded = true;
+  try{ history.replaceState(history.state, '', location.pathname + '?t=' + encodeURIComponent(KEY) + location.hash); }catch(e){}
+  setTimeout(openLoader, 60);
+}
 const V = window.__view = window.__ehs = { version: '4.2', key: KEY, state: 'start' };
 if(!/^[a-z][a-z0-9]{1,15}$/.test(KEY)){ boot('<span class="e-err">No tab given.</span>', 'Open a tab from the home page.', 1); V.state = 'error'; throw new Error('no tab'); }
 // ── sign-in (same as every module) ──
@@ -266,6 +272,7 @@ async function render(pack, info, ver){
   if(!TAB.known && H.title){ TAB.name = H.title.split(/\s[·|–-]\s/)[0].slice(0, 40) || TAB.name; showTab(); }
   document.title = 'ITC Haridwar · ' + TAB.name;
   V.state = 'shown'; V.pack = { ver: ver, images: imgs.length, html: html.length, title: H.title };
+  autoLoad();
 }
 
 // called from inside the dashboard
@@ -328,6 +335,7 @@ function empty(){
   boot(M.admin ? '<b>' + TAB.name + ' is not loaded yet.</b><br>Tap <b>Load HTML file</b> and pick its .html file from this phone. It is saved to your Firebase (not to GitHub), and everyone signed in can then open it here.'
     : '<b>' + TAB.name + ' is not loaded yet.</b><br>An admin loads it once from their phone; after that it opens here for everyone signed in.', '', 1);
   actions(false);
+  autoLoad();
 }
 
 // ── admin: load a new EHS file ──
