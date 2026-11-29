@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ITC Haridwar · Utilities Command Centre</title>
-<!-- 4.0 · HOME PAGE of the site. One tile per module; every module uses the same GitHub site, the same Firebase
+<!-- 4.1 · HOME PAGE of the site (4.1: tile 09 EHS added). One tile per module; every module uses the same GitHub site, the same Firebase
      project (same firebase-config.js), the same sign-in and the same Firestore rules. The PM tile opens the PM sign-in
      page (pm-login.html). Tiles for modules that are not uploaded yet show "Coming soon" by themselves; as soon as
      the file (e.g. wtp.html) is on GitHub the tile opens it. To rename a tile or change its file, edit MODULES below. -->
@@ -59,7 +59,7 @@ a{color:inherit}
 .pt-sec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 14px}
 .pt-sec h2{font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
 .pt-sec span{font-size:11.5px;color:var(--mut)}
-.pt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pt-tile{--c:var(--a);position:relative;display:flex;flex-direction:column;gap:10px;min-height:186px;padding:18px 18px 16px;border-radius:20px;text-decoration:none;color:var(--text);overflow:hidden;
   background:linear-gradient(160deg,var(--glass-hi),rgba(255,255,255,.012) 46%),var(--glass);border:1px solid var(--edge);
   -webkit-backdrop-filter:blur(var(--blur)) saturate(150%);backdrop-filter:blur(var(--blur)) saturate(150%);
@@ -119,7 +119,7 @@ a{color:inherit}
 .pt-toast.on{opacity:1;transform:translate(-50%,0)}
 .pt-toast code{font-family:'JetBrains Mono',monospace;color:var(--a)}
 
-@media (max-width:1100px){ .pt-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1100px){ .pt-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .pt-tile:last-child:nth-child(odd){grid-column:1 / -1} }
 @media (max-width:760px), (pointer:coarse){
   :root{--glass:rgba(12,18,34,.84)}
   .pt-tile{-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -154,14 +154,14 @@ a{color:inherit}
   <section class="pt-hero">
     <div class="pt-kick">Engineering &amp; Utilities · Foods Division</div>
     <h1 class="pt-h1">Utilities Command Centre</h1>
-    <p class="pt-lead">One home for every utilities system: power, water, effluent, boilers, steam, HVAC, procedures and preventive maintenance. Same sign-in everywhere.</p>
+    <p class="pt-lead">One home for every utilities system: power, water, effluent, boilers, steam, HVAC, procedures, EHS and preventive maintenance. Same sign-in everywhere.</p>
     <div class="pt-meta"><span class="pt-chip" id="pt-count"><i></i>Checking modules…</span><span class="pt-chip now" id="pt-now" hidden><i></i><span></span></span><span class="pt-chip" id="pt-date"></span></div>
   </section>
 
   <div class="pt-sec"><h2>Modules</h2><span id="pt-hint">Tap a module to open it</span></div>
   <section class="pt-grid" id="pt-grid" aria-label="Modules"></section>
 
-  <footer class="pt-foot"><span>Portal 4.0 · one site, one Firebase, one sign-in for all modules</span><span><a href="./pm-login.html">PM sign-in</a></span></footer>
+  <footer class="pt-foot"><span>Portal 4.1 · one site, one Firebase, one sign-in for all modules</span><span><a href="./pm-login.html">PM sign-in</a></span></footer>
 </div>
 
 <div class="pt-sheet" id="pt-sheet" hidden>
@@ -210,12 +210,14 @@ window.MODULES = [
   { key: 'hvac', no: '07', name: 'HVAC', desc: 'HVAC learning & performance', file: 'hvac.html', state: 'auto', prefix: 'hvac', c: '#22d3ee',
     icon: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/>' },
   { key: 'pm', no: '08', name: 'Preventive Maintenance', desc: 'Motor PM · Panel PM · Complaints · Asset integrity · Factory passport', file: 'pm-login.html', state: 'live', prefix: '(PM documents)', c: '#00d9ff',
-    icon: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>' }
+    icon: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>' },
+  { key: 'ehs', no: '09', name: 'EHS', desc: 'ITC EHS guidelines · round checks · records · audit prep', file: 'ehs.html', state: 'auto', prefix: 'ehs', c: '#2dd4bf',
+    icon: '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8"/>' }
 ];
 (function(){
   'use strict';
   var D = document, grid = D.getElementById('pt-grid'), status = {};
-  window.__portal = { status: status, version: '4.0' };
+  window.__portal = { status: status, version: '4.1' };
   function toast(html, ms){ var t = D.getElementById('pt-toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(t.__h); t.__h = setTimeout(function(){ t.classList.remove('on'); }, ms || 4200); }
   window.__ptToast = toast;
   // tiles
