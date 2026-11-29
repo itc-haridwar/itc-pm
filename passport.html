@@ -299,6 +299,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .mseg button + button{border-left:1px solid var(--line-2)}
 .mseg button.on{background:var(--accent);color:#0c0c0e}
 .mseg button:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
+.fill-chk{width:18px!important;height:18px!important;min-height:0!important;flex:none;margin:0 10px 0 0!important;vertical-align:-3px;accent-color:var(--accent)}
+.banner.seedb.fp-part{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.09)}
+.fp-sugg .li{padding:10px 0}
 .banner.seedb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--text);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08);line-height:1.55}
 .sys-h{display:flex;align-items:center;gap:10px;width:100%;margin:20px 0 9px;padding:0 2px;background:none;border:0;cursor:pointer;color:var(--text-2);font:700 11.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left}
 .sys-h::after{content:'';flex:1;height:1px;background:var(--line);order:1}
@@ -814,7 +817,7 @@ html.fx-on .pill.scheduled{background:rgba(255,255,255,.06) !important;border-co
 <header class="app-head"><div class="app-head-in">
   <div class="title-row">
     <div><div class="mod-title">Factory Passport</div>
-      <div class="mod-sub">Utilities equipment, area-wise · Ph-1 · COT and Ph-2 · PPB · v3.15</div></div>
+      <div class="mod-sub">Utilities equipment, area-wise · Ph-1 · COT and Ph-2 · PPB · v4.1.1</div></div>
     <span class="role" id="role-pill">…</span>
   </div>
   <nav class="seg" aria-label="Sections">
@@ -880,7 +883,9 @@ function addMonthsIso(iso, n){
 }
 function daysBetween(a, b){ return Math.round((isoToDate(b) - isoToDate(a)) / 86400000); }
 function fyOfIso(iso){ const d = isoToDate(iso); const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return `FY${y}-${z2((y + 1) % 100)}`; }
-function newId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+// 4.1.1: a running counter as well — 4 random characters alone could repeat when hundreds of entries are created in the same millisecond (Load site data, Load motors and panels), and the second one would overwrite the first
+let NEW_ID_N = 0;
+function newId(p){ return p + Date.now().toString(36) + (NEW_ID_N++).toString(36) + Math.random().toString(36).slice(2, 8); }
 function fb(){ return window.__pmFirebase; }
 function docRef(id){ const f = fb(); return f.doc(f.db, 'itc_pm', id); }
 function setMerge(id, data){ return fb().setDoc(docRef(id), data, { merge: true }); }
@@ -1724,8 +1729,10 @@ function setRolePill(){
      itc_pm/passport_b00 … passport_b15   items.{id} — 16 shards
      documents / photos                   ScanKit module 'passport', shard = item's shard
    ═══════════════════════════════════════════════════════════════════════ */
-const FP_BUILD = '3.15 · 01-10-2026';
+const FP_BUILD = '4.1.1 · 29-11-2026';
 const SEED_META = { items: 233, photos: 28, version: '2026-10-01' };
+// 4.1.1 — the 233 site-data entries by source id, so a load that stopped part-way is noticed (same list as the fp-seed block)
+const SEED_SRCS = ["xl:elec:load-phase-1","xl:elec:load-phase-2","xl:elec:tr-transformer-1-at-phase-1","xl:elec:tr-transformer-2-at-phase-1","xl:elec:tr-transformer-3-at-phase-1","xl:elec:tr-transformer-1-at-phase-2","xl:elec:tr-transformer-2-at-phase-2","xl:elec:tr-transformer-3-at-phase-2","xl:elec:tr-transformer-4-at-phase-2","xl:elec:tr-transformer-5-at-phase-2","xl:elec:tr-transformer-6-at-phase-2","xl:elec:ltr-transformer-1-at-phase-1","xl:elec:ltr-transformer-2-at-phase-1","xl:elec:dg-dg-1-at-phase-1","xl:elec:dg-dg-2-at-phase-1","xl:elec:dg-dg-3-at-phase-1","xl:elec:dg-dg-4-at-phase-1","xl:elec:dg-dg-5-at-phase-1","xl:elec:dg-dg-6-at-phase-1","xl:elec:dg-dg-7-at-phase-1","xl:elec:dg-dg-1-at-phase-2","xl:elec:dg-dg-2-at-phase-2","xl:elec:dg-dg-3-at-phase-2","xl:etp:sump-snacks-sump-infront-of-shampoo","xl:etp:sump-snacks-sump-talc-side","xl:etp:sump-kirby-side-effluent-sump","xl:etp:sump-kirby-side-sewage-sump","xl:etp:sump-soap-effluent-sump","xl:etp:sump-harvesting-sewage-sump","xl:etp:sump-soap-sewage-sump","xl:etp:sump-shampoo-effluent-sump-infront-of-chocolate","xl:etp:sump-biscuit-effluent-sump-near-labour-gate","xl:etp:sump-biscuit-effluent-sump-canteen-back-side","xl:etp:sump-biscuit-effluent-sump-chocolate-back-side","xl:etp:sump-soap-sewage-sump-near-soap-corner","xl:etp:sump-etp-sewage-manhole","xl:etp:eq-soft-water-hydropneumatic-pump","xl:etp:eq-flush-water-hydropneumatic-pump","xl:etp:eq-irrigation-water-hydropneumatic-pump","xl:etp:eq-centrifuge","xl:etp:eq-centrifuge-poly-dosing-pump","xl:etp:eq-softener-feed-pump","xl:etp:eq-filter-feed-pump","xl:etp:eq-sludge-holding-pump","xl:etp:eq-agitator-dosing-pump","xl:etp:eq-eqt-pump","xl:etp:eq-collection-tank-pump","xl:etp:eq-treated-water-tank-pump","xl:etp:blower-150-m3-hr-blower","xl:etp:blower-160-m3-hr-blower","xl:etp:blower-600-m3-hr-blower","xl:boiler:b1","xl:boiler:b1-deaerator-tank","xl:boiler:b1-dosing-pump","xl:boiler:b1-feed-pump-01","xl:boiler:b1-feed-pump-02","xl:boiler:b1-economiser-safety-valve","xl:boiler:b1-mobery","xl:boiler:b1-drum-safety-valve-1","xl:boiler:b1-drum-safety-valve-2","xl:boiler:b1-burner","xl:boiler:b1-ring-main-pump-01","xl:boiler:b1-ring-main-pump-02","xl:boiler:b1-f-o-feed-pump-01","xl:boiler:b1-f-o-feed-pump-02","xl:boiler:b1-f-o-feed-pump-safety-valve","xl:boiler:b1-oph-heater","xl:boiler:b2","xl:boiler:b2-feed-water-storage-tank","xl:boiler:b2-feed-pump-01","xl:boiler:b2-feed-pump-02","xl:boiler:b2-f-o-feed-pump-01","xl:boiler:b2-mobery","xl:boiler:b2-drum-safety-valve-1","xl:boiler:b2-drum-safety-valve-2","xl:boiler:b2-burner","xl:hvac:chiller-primary-pump-1","xl:hvac:chiller-primary-pump-2","xl:hvac:chiller-primary-pump-3","xl:hvac:chiller-secondary-pump-1","xl:hvac:chiller-secondary-pump-2","xl:hvac:chiller-secondary-pump-3","xl:hvac:chiller-secondary-pump-4","xl:hvac:chiller-condenser-pump-1","xl:hvac:chiller-condenser-pump-2","xl:hvac:chiller-condenser-pump-3","xl:hvac:utility-chiller","xl:hvac:biscuit-chiller","xl:hvac:biscuit-primary-pump-1","xl:hvac:biscuit-primary-pump-2","xl:hvac:biscuit-secondary-pump-1","xl:hvac:biscuit-secondary-pump-2","xl:hvac:biscuit-condenser-pump-1","xl:hvac:biscuit-condenser-pump-2","xl:hvac:utility-chiller-cooling-tower","xl:hvac:biscuit-chiller-cooling-tower","xl:wtp:wtp-storage-tanks-fire-tank","xl:wtp:wtp-storage-tanks-raw-water-tank","xl:wtp:wtp-process-water-process-water-tank","xl:wtp:wtp-process-water-m-g-f","xl:wtp:wtp-process-water-softener","xl:wtp:wtp-process-water-process-filter-feed-pump","xl:wtp:wtp-process-water-process-supply-pump","xl:wtp:wtp-process-water-process-supply-air-vessel","xl:wtp:wtp-domestic-water-domestic-water-tank","xl:wtp:wtp-domestic-water-m-g-f","xl:wtp:wtp-domestic-water-softener","xl:wtp:wtp-domestic-water-domestic-filter-feed-pump","xl:wtp:wtp-domestic-water-domestic-water-supply-pump","xl:wtp:wtp-domestic-water-domestic-supply-air-vessel","xl:wtp:wtp-domestic-water-domestic-supply-pump-suction-filter","xl:wtp:wtp-old-ro-plant-ro-water-tank","xl:wtp:wtp-old-ro-plant-m-g-f","xl:wtp:wtp-old-ro-plant-ro-filter-feed-pump","xl:wtp:wtp-old-ro-plant-membrane-feed-pump-01","xl:wtp:wtp-old-ro-plant-membrane-feed-pump-02","xl:wtp:wtp-old-ro-plant-antiscalent-dosing-pump","xl:wtp:wtp-new-ro-plant-m-g-f","xl:wtp:wtp-new-ro-plant-ro-filter-feed-pump","xl:wtp:wtp-new-ro-plant-membrane-feed-pump","xl:wtp:wtp-new-ro-plant-antiscalent-dosing-pump","xl:wtp:wtp-ro-supply-ro-supply-pump","xl:wtp:wtp-ro-supply-ro-supply-air-vessel","xl:wtp:wtp-ro-reject-ro-reject-collection-tank","xl:wtp:wtp-ro-reject-ro-reject-transfer-pump","xl:fire:system","xl:fire:phase-1-loop-1-hydrant-jockey-pump","xl:fire:phase-1-loop-1-hydrant-main-pump","xl:fire:phase-1-loop-2-hydrant-jockey-pump","xl:fire:phase-1-loop-2-hydrant-main-pump","xl:fire:phase-1-sprinkler-jockey-pump","xl:fire:phase-1-sprinkler-main-pump","xl:fire:phase-1-diesel-engine-pump","xl:fire:phase-2-hydrant-jockey-pump","xl:fire:phase-2-hydrant-main-pump","xl:fire:phase-2-sprinkler-jockey-pump","xl:fire:phase-2-sprinkler-main-pump","xl:fire:phase-2-diesel-engine-pump","xl:rwh:pond","xl:rwh:pit","xl:sfb1:motor-twin-screw-crusher","xl:sfb1:motor-fuel-feeding-conveyor","xl:sfb1:motor-ssk-feeding-rav","xl:sfb1:motor-fd-fan","xl:sfb1:motor-hydraulic-power-pack","xl:sfb1:motor-hydraulic-power-pack-exhaust-fan","xl:sfb1:motor-grate-ash-screw-ralv","xl:sfb1:motor-grate-ash-screw","xl:sfb1:motor-fuel-storage-hopper","xl:sfb1:motor-id-fan-outer-side","xl:sfb1:motor-feed-pump","xl:sfb1:motor-booster-pump","xl:sfb1:motor-h-casing","xl:sfb1:motor-bag-filter-rav","xl:sfb1:motor-mdc-rav","xl:sfb1:motor-chemical","xl:sfb1:motor-cooling-fan-motor","xl:sfb1:motor-dosing-pump","xl:sfb1:motor-ssk-1","xl:sfb1:motor-ssk-2","xl:sfb1:gb-fuel-feeding-conveyor-gearbox","xl:sfb1:gb-twin-screw-crusher-gearbox","xl:sfb1:gb-ssk-gearbox","xl:sfb1:gb-bunker-rotary-gearbox","xl:sfb1:gb-hopper-gearbox","xl:sfb1:gb-grate-ash-screw-ralv-gearbox","xl:sfb1:gb-grate-ash-screw-gearbox","xl:sfb1:gb-id-fan-belt","xl:sfb1:gb-hydraulic-hose-pipe","xl:sfb1:ec-3","xl:sfb1:ec-4","xl:sfb1:ec-5","xl:sfb1:ec-6","xl:sfb1:ec-7","xl:sfb1:ec-8","xl:sfb1:ec-9","xl:sfb1:ec-10","xl:sfb1:ec-11","xl:sfb1:ec-12","xl:sfb1:ec-13","xl:sfb1:ec-14","xl:sfb1:ec-15","xl:sfb1:ec-16","xl:sfb1:ec-17","xl:sfb1:ec-18","xl:sfb1:ec-19","xl:sfb1:ec-20","xl:sfb1:ec-21","xl:sfb1:ec-22","xl:sfb1:ec-23","xl:sfb1:ec-24","xl:sfb1:ec-25","xl:sfb1:ec-26","xl:sfb1:ec-27","xl:sfb1:ec-28","xl:sfb1:ec-29","xl:sfb1:ec-30","xl:sfb1:ec-31","xl:sfb1:ec-32","xl:sfb1:ec-33","xl:sfb1:ec-34","xl:sfb1:ec-35","xl:sfb1:ec-36","xl:sfb1:ec-37","xl:sfb1:ec-38","xl:sfb1:ec-39","xl:sfb1:ec-40","xl:sfb1:ec-41","xl:sfb1:ec-42","xl:sfb1:ec-43","xl:sfb1:ec-44","xl:sfb1:ec-45","xl:sfb1:ec-46","xl:sfb1:ec-47","xl:sfb1:ec-48","xl:sfb1:ec-49","xl:sfb1:ec-50","xl:sfb1:ec-51","xl:sfb1:ec-52","xl:sfb1:ec-53","xl:sfb1:ec-54","xl:sfb1:ec-55","xl:sfb1:ec-56","xl:sfb1:ec-57","xl:sfb1:ss-4","xl:sfb1:ss-5","xl:sfb1:ss-6","xl:sfb1:ss-7","xl:sfb1:ss-8","xl:sfb1:ss-9","xl:sfb1:ss-10","xl:sfb1:ss-11","xl:sfb1:overview"];
 const BUCKETS = 16;
 const ALL_BUCKETS = Array.from({ length: BUCKETS }, (_, i)=>'b' + z2(i));
 function bucketOf(id){ let h = 0; const s = String(id); for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return 'b' + z2(h % BUCKETS); }
@@ -1808,7 +1815,7 @@ const areaKey = i=>i.area || NO_AREA;
 function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k, v){ try{ window.localStorage.setItem(k, v); }catch(e){} }
 const P = { byBucket: {}, items: {}, loadedBuckets: new Set(), view: 'find', f: { unit: '', sys: '', area: '', type: '', q: '', chk: false },
-            mode: lsGet('fp-mode') === 'table' ? 'table' : 'list', open: new Set(), groups: [], nav: [], cur: null, form: null, importPlan: null, pmCand: null };
+            mode: lsGet('fp-mode') === 'table' ? 'table' : 'list', expand: lsGet('fp-expand') !== '0', open: new Set(), groups: [], nav: [], cur: null, form: null, importPlan: null, pmCand: null };
 const byId = id=>document.getElementById(id);
 const val = id=>{ const e = byId(id); return e ? String(e.value || '').trim() : ''; };
 const nowIso = ()=>new Date().toISOString();
@@ -1986,14 +1993,17 @@ function fillFind(){
   // site data banner
   const sb = byId('f-seed');
   if(sb){
-    const has = Object.values(P.items).some(i=>i && /^xl:/.test(i.src || ''));
-    sb.innerHTML = allLoaded() && !has ? `<div class="banner seedb"><div><b>Utilities site data is ready to load</b><br>${SEED_META.items} equipment from passport.xlsx and the Biomass Boiler #1 inventory, with ${SEED_META.photos} nameplate photos — built into this page.</div>
-      ${isAdmin() ? '<button type="button" class="btn sm" onclick="fpSeedOpen()">Load site data</button>' : '<span class="hint">An admin loads it once (Import &amp; export → Load site data).</span>'}</div>` : '';
+    const ss = seedStatus();
+    sb.innerHTML = !allLoaded() || !ss.missing ? '' : !ss.have ? `<div class="banner seedb"><div><b>Utilities site data is ready to load</b><br>${SEED_META.items} equipment from passport.xlsx and the Biomass Boiler #1 inventory, with ${SEED_META.photos} nameplate photos — built into this page.</div>
+      ${isAdmin() ? '<button type="button" class="btn sm" onclick="fpSeedOpen()">Load site data</button>' : '<span class="hint">An admin loads it once (Import &amp; export → Load site data).</span>'}</div>`
+      : `<div class="banner seedb fp-part"><div><b>Site data only partly loaded — ${ss.have} of ${ss.total}</b><br>${ss.missing} equipment with their specs from passport.xlsx / Biomass inventory are not in the passport yet (the earlier load stopped part-way).</div>
+      ${isAdmin() ? `<button type="button" class="btn sm" onclick="fpSeedOpen()">Load the missing ${ss.missing}</button>` : '<span class="hint">Ask an admin: Import &amp; export → Load site data.</span>'}</div>`;
   }
   // list
   const list = findList(), nRem = removedItems().length;
   P.nav = list.map(i=>i.id);
-  byId('f-sum').innerHTML = allLoaded() ? `Showing <b>${list.length}</b> of ${all.length} equipment` + (nRem ? ` · <a href="#" onclick="setView('bin');return false">🗑 ${nRem} removed</a>` : '') : 'Loading the passport…';
+  byId('f-sum').innerHTML = allLoaded() ? `Showing <b>${list.length}</b> of ${all.length} equipment` + (nRem ? ` · <a href="#" onclick="setView('bin');return false">🗑 ${nRem} removed</a>` : '')
+    + (list.length > 40 ? ` · <a href="#" id="f-expand" onclick="fpExpand();return false">${P.expand ? 'Fold areas (3 per area)' : 'Show every equipment'}</a>` : '') : 'Loading the passport…';
   byId('f-clear').hidden = !(f.unit || f.sys || f.area || f.type || f.q || f.chk);
   const out = byId('f-list');
   if(!list.length){
@@ -2006,7 +2016,7 @@ function fillFind(){
   list.forEach(i=>{ const k = areaKey(i); if(!cur || cur.k !== k){ cur = { k, sys: systemOf(i.area), list: [] }; groups.push(cur); } cur.list.push(i); });
   P.groups = groups;
   if(P.mode === 'table') P.nav = groups.flatMap(g=>byType(g.list).flatMap(([, l])=>l)).map(i=>i.id);   // Previous / Next follow the tables
-  const compact = groups.length > 1 && list.length > 40;
+  const compact = !P.expand && groups.length > 1 && list.length > 40;
   let html = '', lastSys = null;
   groups.forEach((g, n)=>{
     if(!f.sys && g.sys !== lastSys){ const ns = groups.filter(x=>x.sys === g.sys).reduce((s, x)=>s + x.list.length, 0);
@@ -2036,7 +2046,7 @@ function areaCard(g, n, compact){
   return `<section class="card acard" data-area="${esc(g.k)}">${head}${body}${more}</section>`;
 }
 function itemRow(i, showUnit){
-  const ks = keySpecs(i, 3), n = ScanKit.count('passport', bucketOf(i.id), i.id), mm = [i.make, i.model].filter(Boolean).join(' · ');
+  const ks = keySpecs(i, 6), n = ScanKit.count('passport', bucketOf(i.id), i.id), mm = [i.make, i.model].filter(Boolean).join(' · ');
   return `<div class="li click" onclick="fpOpen('${i.id}', true)">
     <div class="main"><div class="t">${esc(i.name)}${i.status && i.status !== 'In service' ? ` <span class="pill ${statusClass(i.status)}">${esc(i.status)}</span>` : ''}${needsCheck(i) ? ' <span class="pill due">⚠ verify</span>' : ''}</div>
       <div class="s">${esc(i.type)}${i.tag ? ' · <span class="mono">' + esc(i.tag) + '</span>' : ''}${mm ? ' · ' + esc(mm) : ''}${showUnit ? ' · ' + esc(unitLabel(i.unit)) : ''}</div>
@@ -2088,6 +2098,7 @@ function fpOpen(id, fromList){
       <div class="sec-t">Technical specifications</div>
       ${specs.length ? `<table class="spec">${specs.map(s=>`<tr${/^⚠/.test(s.k) ? ' class="fp-warn"' : ''}><td>${esc(s.k)}</td><td>${esc(s.v)}</td></tr>`).join('')}</table>`
         : '<div class="empty" style="padding:12px">No technical specs yet — tap Edit to add them.</div>'}
+      ${fpSuggestHtml(i)}
       ${i.notes ? `<div class="sec-t">Notes</div><div class="pre${VERIFY_RE.test(i.notes) ? ' wv' : ''}" style="font-size:12.5px">${esc(i.notes)}</div>` : ''}
       <div class="sec-t">Documents &amp; photos</div>
       <div id="fp-att"></div>
@@ -2275,7 +2286,10 @@ function renderTools(){
       <div class="card-b tools"><button type="button" class="btn ghost" onclick="fpTemplate()">Download template</button>${adm ? upload('fp-import') : '<span class="hint">Only admins can import.</span>'}</div></div>
     <div class="card" id="fp-seed-card"><div class="card-h"><div><div class="card-t">Load site data — utilities passport</div>
       <div class="card-m">Built into this page: every equipment in <b>passport.xlsx</b> (Electrical, ETP, Boilers #01/#02, HVAC, WTP, fire pump houses, harvesting) and the <b>Biomass Boiler #1 inventory</b> (motors, gearboxes, control panel, sensors) — ${SEED_META.items} equipment with ${SEED_META.photos} nameplate photos. Entries already loaded are skipped.</div></div></div>
-      <div class="card-b tools">${adm ? '<button type="button" class="btn" onclick="fpSeedOpen()">Load site data</button>' : '<span class="hint">Only admins can do this.</span>'}</div></div>
+      <div class="card-b tools">${adm ? '<button type="button" class="btn" onclick="fpSeedOpen()">Load site data</button>' : '<span class="hint">Only admins can do this.</span>'}<span class="hint" id="fp-seed-st">${(()=>{ const x = seedStatus(); return `In the passport now: <b>${x.have}</b> of ${x.total}` + (x.missing ? ` — <b>${x.missing} not loaded</b>` : ' ✓'); })()}</span></div></div>
+    <div class="card" id="fp-fill-card"><div class="card-h"><div><div class="card-t">Fill empty cards from the site data</div>
+      <div class="card-m">Cards made from Motor PM / Panel PM start without specs. Where the same equipment is in your site data (e.g. <i>Loop-1 Jockey Motor &amp; Pump</i> ↔ <i>Loop-1 Hydrant Jockey Pump</i>), its make, model, serial no. and specs are copied in. Existing values are never overwritten; every copy is kept in the card's Change history. You tick which pairs to copy.</div></div></div>
+      <div class="card-b tools">${adm ? '<button type="button" class="btn ghost" onclick="fpFillOpen()">Find matches</button>' : '<span class="hint">Only admins can do this in bulk — anyone can copy one card from its passport.</span>'}</div></div>
     <div class="card"><div class="card-h"><div><div class="card-t">Start from the PM modules</div>
       <div class="card-m">Creates a passport entry for every motor in Motor PM and every panel in Panel PM, so only their specs need adding. You choose the phase for each area first. Entries already created are skipped.</div></div></div>
       <div class="card-b tools">${adm ? '<button type="button" class="btn ghost" onclick="fpPmImport()">Load motors and panels</button>' : '<span class="hint">Only admins can do this.</span>'}</div></div>
@@ -2470,6 +2484,96 @@ async function fpPmApply(){
     P.pmCand = null; closeModal(); setView('find');
     toast('Passport entries created', `${cand.length} motors and panels — open any of them to add specs`);
   }catch(e){ if(btn){ btn.disabled = false; btn.textContent = 'Try again'; } toast('Stopped part-way', friendlyErr(e) + ' — run it again; entries already created are skipped.', 'error'); refresh(); }
+}
+
+/* ═══ 4.1.1 · site data status · details found in the site data ═══ */
+function seedStatus(){
+  const have = new Set(Object.values(P.items).map(i=>i && i.src).filter(Boolean));     // removed entries count too: Load skips them
+  let n = 0; SEED_SRCS.forEach(x=>{ if(have.has(x)) n++; });
+  return { total: SEED_SRCS.length, have: n, missing: SEED_SRCS.length - n };
+}
+function fpExpand(){ P.expand = !P.expand; lsSet('fp-expand', P.expand ? '1' : '0'); P.open.clear(); fillFind(); }
+const FP_STOPW = new Set('motor motors pump pumps and the of no nos with for m3 hr set unit phase ph plant system details'.split(' '));
+const FP_SYN = { cerlifier: 'clarifier', softner: 'softener', sewer: 'sewage' };
+const FP_TOK = new Map();
+function fpToks(s){
+  s = String(s || ''); if(FP_TOK.has(s)) return FP_TOK.get(s);
+  const w = s.toLowerCase().replace(/[&#]/g, ' ').replace(/loop[\s-]*(\d+)/g, 'loop$1').match(/[a-z]+\d*|\d+/g) || [];
+  const r = { words: new Set(), nums: [] };
+  w.forEach(x=>{ if(/^\d+$/.test(x)) r.nums.push(+x); else if(x.length > 1 && !FP_STOPW.has(x)) r.words.add(FP_SYN[x] || x); });
+  FP_TOK.set(s, r); return r;
+}
+// how well a site-data entry c describes the card e: words of e's name found in c's name or area (60 %) + name overlap (40 %); #1 vs #2 never match
+function fpScore(e, c){
+  const A = fpToks(e.name), B = fpToks(c.name), C = fpToks(areaLabel(c.area));
+  if(!A.words.size || !B.words.size) return 0;
+  if(A.nums.length && B.nums.length && A.nums[A.nums.length - 1] !== B.nums[B.nums.length - 1]) return 0;
+  let cov = 0, inter = 0; A.words.forEach(w=>{ if(B.words.has(w) || C.words.has(w)) cov++; if(B.words.has(w)) inter++; });
+  return 0.6 * cov / A.words.size + 0.4 * inter / new Set([...A.words, ...B.words]).size;
+}
+const nSpecs = i=>(i.specs || []).filter(s=>s.v !== '' && s.v != null).length;
+function fpSuggest(i, min){
+  if(!i || i.removed || /^xl:/.test(i.src || '')) return [];
+  const sys = systemOf(i.area), mine = nSpecs(i);
+  return allItems().filter(c=>/^xl:/.test(c.src || '') && c.type !== 'System overview' && nSpecs(c) > mine && systemOf(c.area) === sys && (!i.unit || !c.unit || c.unit === i.unit))
+    .map(c=>({ c, s: fpScore(i, c) })).filter(x=>x.s >= (min || 0.6)).sort((a, b)=>b.s - a.s || nSpecs(b.c) - nSpecs(a.c)).slice(0, 2);
+}
+function fpSuggestHtml(i){
+  const sg = fpSuggest(i); if(!sg.length) return '';
+  return `<div class="sec-t">Details found in your site data</div><div class="hint" style="margin-bottom:6px">Possibly the same equipment — open it to compare, then copy. Values already on this card are kept.</div>
+    <div class="list fp-sugg">${sg.map(({ c, s })=>`<div class="li"><div class="main"><div class="t">${esc(c.name)} <span class="pill ${s >= 0.85 ? 'ok' : 'acc'}">${s >= 0.85 ? 'good match' : 'check'}</span></div>
+      <div class="s">${esc(areaLabel(c.area))} · ${esc(unitLabel(c.unit))} · ${nSpecs(c)} specs${c.make ? ' · ' + esc(c.make) : ''}</div>
+      <div class="s fp-key">${keySpecs(c, 4).map(x=>esc(x.k) + ': ' + esc(x.v)).join(' · ')}</div></div>
+      <div class="acts"><button type="button" class="btn sm ghost" onclick="fpOpen('${c.id}')">Open</button><button type="button" class="btn sm" onclick="fpCopySpecs('${i.id}', '${c.id}')">Copy specs here</button></div></div>`).join('')}</div>`;
+}
+function fpMerged(t, c){
+  const m = Object.assign({}, t, { specs: (t.specs || []).map(x=>({ k: x.k, v: x.v })) }); let n = 0;
+  ['make', 'model', 'serial', 'year'].forEach(k=>{ if(!m[k] && c[k]){ m[k] = c[k]; n++; } });
+  (c.specs || []).forEach(x=>{ if(x.v === '' || x.v == null) return; if(!m.specs.some(y=>String(y.k).toLowerCase() === String(x.k).toLowerCase())){ m.specs.push({ k: x.k, v: x.v }); n++; } });
+  const line = `Specs copied from site data: ${c.name} — ${areaLabel(c.area)}${c.ref ? ' (' + c.ref + ')' : ''}`;
+  if(!String(m.notes || '').includes(line)) m.notes = (m.notes ? m.notes + '\n' : '') + line;
+  m.editedBy = me().email; m.editedAt = nowIso(); m.edits = stamp(t, `Specs copied from site data entry "${c.name}" (${n} values)`);
+  return { m, n };
+}
+async function fpCopySpecs(toId, fromId){
+  if(!requireReady()) return;
+  const t = P.items[toId], c = P.items[fromId]; if(!t || !c) return;
+  const { m, n } = fpMerged(t, c);
+  if(!n){ toast('Nothing new to copy', 'This card already has every value of ' + c.name); return; }
+  if(!confirm(`Copy ${n} value${n === 1 ? '' : 's'} (make, model, serial no., specs) from\n“${c.name}” — ${areaLabel(c.area)}\ninto\n“${t.name}”?\n\nValues already on this card are kept. The copy is recorded in its Change history.`)) return;
+  try{ await updateFields(bucketDoc(bucketOf(toId)), { ['items.' + toId]: m }); localPut(m); refresh(); fpOpen(toId); toast('Specs copied', `${n} values from ${c.name}`); }
+  catch(e){ toast('Copy failed', friendlyErr(e), 'error'); }
+}
+function fpFillPlan(){
+  return allItems().filter(i=>!/^xl:/.test(i.src || '')).map(i=>{ const sg = fpSuggest(i); return sg.length ? { i, c: sg[0].c, s: sg[0].s } : null; }).filter(Boolean)
+    .sort((a, b)=>cmpArea(a.i.area, b.i.area) || cmpTxt(a.i.name, b.i.name));
+}
+function fpFillOpen(){
+  if(!requireAdmin('Fill empty cards') || !requireReady()) return;
+  const plan = P.fillPlan = fpFillPlan();
+  const blank = allItems().filter(i=>!/^xl:/.test(i.src || '') && !nSpecs(i)).length;
+  openModal(`${mHead('Fill empty cards from the site data', `${plan.length} possible matches · ${blank} cards without specs`)}
+    <div class="modal-body">
+      ${plan.length ? `<div class="banner info">Ticked = good match. Untick anything that is not the same equipment. Values already on a card are never overwritten.</div>
+      <div class="list">${plan.map((x, k)=>`<label class="li" style="cursor:pointer"><div class="main"><div class="t"><input type="checkbox" class="fill-chk" data-k="${k}" ${x.s >= 0.85 ? 'checked' : ''} style="margin-right:8px">${esc(x.i.name)}</div>
+        <div class="s">${esc(areaLabel(x.i.area))} → <b>${esc(x.c.name)}</b> · ${esc(areaLabel(x.c.area))} · ${nSpecs(x.c)} specs · ${Math.round(x.s * 100)} %</div></div></label>`).join('')}</div>`
+      : '<div class="empty">No card has a match in the site data. Load the site data first (above), or the cards already have their specs.</div>'}
+      <div class="hint" id="fill-status" style="margin-top:10px">${blank - plan.length > 0 ? `${blank - plan.length} cards have no match in the site data — their specs were never in passport.xlsx or the Biomass inventory, so they need to be added (Edit, or Excel export → fill → import).` : ''}</div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn" id="fill-go" onclick="fpFillApply()" ${plan.length ? '' : 'disabled'}>Copy specs to ticked cards</button></div>`);
+}
+async function fpFillApply(){
+  if(!requireAdmin('Fill empty cards') || !requireReady()) return;
+  const plan = P.fillPlan || [], pick = [...document.querySelectorAll('.fill-chk')].filter(x=>x.checked).map(x=>plan[+x.dataset.k]).filter(Boolean);
+  if(!pick.length){ toast('Nothing ticked', 'Tick the cards to fill.', 'warn'); return; }
+  const btn = byId('fill-go'); if(btn){ btn.disabled = true; btn.textContent = 'Copying…'; }
+  const byB = {}; let n = 0, v = 0;
+  pick.forEach(({ i, c })=>{ const { m, n: k } = fpMerged(i, c); if(!k) return; (byB[bucketOf(i.id)] = byB[bucketOf(i.id)] || {})['items.' + i.id] = m; n++; v += k; });
+  try{
+    for(const [b, upd] of Object.entries(byB)){ await updateFields(bucketDoc(b), upd); Object.values(upd).forEach(localPut); }
+    P.fillPlan = null; closeModal(); refresh(); toast('Cards filled from the site data', `${n} cards · ${v} values copied`);
+  }catch(e){ if(btn){ btn.disabled = false; btn.textContent = 'Try again'; } const st = byId('fill-status'); if(st) st.textContent = 'Stopped: ' + friendlyErr(e) + ' — tap Try again; cards already filled keep their values.'; refresh(); }
 }
 
 /* ═══ Load site data (built into this page) ═══ */
