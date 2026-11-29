@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ITC Haridwar · Utilities Command Centre</title>
-<!-- 4.1 · HOME PAGE of the site (4.1: tile 09 EHS added). One tile per module; every module uses the same GitHub site, the same Firebase
+<!-- 4.1.2 · HOME PAGE of the site (4.1: tile 09 EHS · 4.1.2: eye on password boxes, Change password). One tile per module; every module uses the same GitHub site, the same Firebase
      project (same firebase-config.js), the same sign-in and the same Firestore rules. The PM tile opens the PM sign-in
      page (pm-login.html). Tiles for modules that are not uploaded yet show "Coming soon" by themselves; as soon as
      the file (e.g. wtp.html) is on GitHub the tile opens it. To rename a tile or change its file, edit MODULES below. -->
@@ -112,6 +112,17 @@ a{color:inherit}
 .pt-msg.ok{display:block;color:#a7f3d0;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3)}
 .pt-links{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px}
 .pt-links a{color:var(--a);cursor:pointer;text-decoration:none}
+/* 4.1.2 · eye on password boxes · change password */
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-right:48px!important}
+input::-ms-reveal,input::-ms-clear{display:none}
+.pw-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pw-eye:hover,.pw-eye[aria-pressed="true"]{color:var(--a)}
+.pw-eye:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.pt-links{flex-wrap:wrap}
+.pt-key{display:inline-flex;align-items:center;gap:6px}
+.pt-key svg{flex:none}
+@media (max-width:600px){ .pt-key .pt-bt{display:none} .pt-key{padding-left:11px;padding-right:11px} }
 .pt-x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--dim);font-size:20px;cursor:pointer}
 .pt-card{position:relative}
 .pt-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:60;max-width:min(92vw,460px);padding:12px 16px;border-radius:12px;font-size:12.5px;line-height:1.45;
@@ -161,7 +172,7 @@ a{color:inherit}
   <div class="pt-sec"><h2>Modules</h2><span id="pt-hint">Tap a module to open it</span></div>
   <section class="pt-grid" id="pt-grid" aria-label="Modules"></section>
 
-  <footer class="pt-foot"><span>Portal 4.1 · one site, one Firebase, one sign-in for all modules</span><span><a href="./pm-login.html">PM sign-in</a></span></footer>
+  <footer class="pt-foot"><span>Portal 4.1.2 · one site, one Firebase, one sign-in for all modules</span><span><a href="./pm-login.html">PM sign-in</a></span></footer>
 </div>
 
 <div class="pt-sheet" id="pt-sheet" hidden>
@@ -173,7 +184,7 @@ a{color:inherit}
       <div class="pt-f"><label for="pt-pass">Password</label><input type="password" id="pt-pass" autocomplete="current-password" placeholder="••••••••"></div>
       <button class="pt-btn pri" type="button" id="pt-go">Sign in</button>
       <div class="pt-msg" id="pt-msg"></div>
-      <div class="pt-links"><a id="pt-reset">Forgot password?</a><a id="pt-to-up">Create an account</a></div>
+      <div class="pt-links"><a id="pt-reset">Forgot password?</a><a id="pt-to-chg">Change password</a><a id="pt-to-up">Create an account</a></div>
     </div>
     <div id="pt-up" hidden>
       <h3>Create account</h3><p>Same account works in every module.</p>
@@ -183,6 +194,16 @@ a{color:inherit}
       <button class="pt-btn pri" type="button" id="pt-go2">Create account</button>
       <div class="pt-msg" id="pt-msg2"></div>
       <div class="pt-links"><a id="pt-to-in">Already have an account? Sign in</a></div>
+    </div>
+    <div id="pt-chg" hidden>
+      <h3>Change password</h3><p>One password for every module — the new one works everywhere at once.</p>
+      <div class="pt-f"><label for="pt-cemail">Email</label><input type="email" id="pt-cemail" autocomplete="username" placeholder="you@itc.in"></div>
+      <div class="pt-f"><label for="pt-cold">Current password</label><input type="password" id="pt-cold" autocomplete="current-password" placeholder="••••••••"></div>
+      <div class="pt-f"><label for="pt-cnew">New password</label><input type="password" id="pt-cnew" autocomplete="new-password" placeholder="At least 6 characters (8+ is safer)"></div>
+      <div class="pt-f"><label for="pt-cnew2">Confirm new password</label><input type="password" id="pt-cnew2" autocomplete="new-password" placeholder="Type it again"></div>
+      <button class="pt-btn pri" type="button" id="pt-go3">Change password</button>
+      <div class="pt-msg" id="pt-msg3"></div>
+      <div class="pt-links"><a id="pt-chg-back">← Back to sign in</a></div>
     </div>
   </div>
 </div>
@@ -217,7 +238,7 @@ window.MODULES = [
 (function(){
   'use strict';
   var D = document, grid = D.getElementById('pt-grid'), status = {};
-  window.__portal = { status: status, version: '4.1' };
+  window.__portal = { status: status, version: '4.1.2' };
   function toast(html, ms){ var t = D.getElementById('pt-toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(t.__h); t.__h = setTimeout(function(){ t.classList.remove('on'); }, ms || 4200); }
   window.__ptToast = toast;
   // tiles
@@ -1064,9 +1085,28 @@ window.__fxEng && window.__fxEng.register((function(){
   }, 700);
 })();
 </script>
+<script>/* 4.1.2 · eye on every password box: tap to show / hide what you typed (the box keeps the keyboard) */
+(function(){
+  var EYE = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var OFF = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a18.6 18.6 0 0 1 4.2-5.1M9.9 5.2A9.6 9.6 0 0 1 12 5c6.4 0 10 7 10 7a18.4 18.4 0 0 1-2.3 3.4M14.1 14.1a3 3 0 0 1-4.2-4.2"/><path d="M2 2l20 20"/></svg>';
+  function set(b, inp, show){ inp.type = show ? 'text' : 'password'; b.innerHTML = show ? OFF : EYE; b.setAttribute('aria-pressed', show ? 'true' : 'false');
+    var t = show ? 'Hide password' : 'Show password'; b.setAttribute('aria-label', t); b.title = t; }
+  function add(inp){
+    if(inp.getAttribute('data-eye')) return; inp.setAttribute('data-eye', '1');
+    var w = document.createElement('span'); w.className = 'pw-wrap'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pw-eye'; set(b, inp, false);
+    b.addEventListener('pointerdown', function(e){ e.preventDefault(); });           // keep the focus (and the phone keyboard) in the box
+    b.addEventListener('click', function(){ set(b, inp, inp.type === 'password'); });
+    w.appendChild(b);
+  }
+  [].forEach.call(document.querySelectorAll('input[type="password"]'), add);
+  window.__pwEye = { add: add, hideAll: function(){ [].forEach.call(document.querySelectorAll('.pw-wrap'), function(w){ var i = w.querySelector('input'), b = w.querySelector('.pw-eye'); if(i && b) set(b, i, false); }); } };
+})();
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile,
+  updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
@@ -1082,8 +1122,9 @@ function askFor(file){
 }
 window.__ptAsk = askFor;
 
-function openSheet(up){ $('pt-sheet').hidden = false; $('pt-in').hidden = !!up; $('pt-up').hidden = !up; setTimeout(() => (up ? $('pt-name') : $('pt-email')).focus(), 60); }
-function closeSheet(){ $('pt-sheet').hidden = true; if(!auth.currentUser){ next = null; $('pt-sh-t').textContent = 'Sign in'; $('pt-sh-p').textContent = 'One sign-in for every module.'; } ['pt-msg', 'pt-msg2'].forEach(i => { $(i).className = 'pt-msg'; $(i).textContent = ''; }); }
+function openSheet(m){ m = m === true ? 'up' : m || 'in'; $('pt-sheet').hidden = false; $('pt-in').hidden = m !== 'in'; $('pt-up').hidden = m !== 'up'; $('pt-chg').hidden = m !== 'chg';
+  setTimeout(() => (m === 'up' ? $('pt-name') : m === 'chg' ? ($('pt-cemail').value ? $('pt-cold') : $('pt-cemail')) : $('pt-email')).focus(), 60); }
+function closeSheet(){ $('pt-sheet').hidden = true; if(!auth.currentUser){ next = null; $('pt-sh-t').textContent = 'Sign in'; $('pt-sh-p').textContent = 'One sign-in for every module.'; } ['pt-msg', 'pt-msg2', 'pt-msg3'].forEach(i => { $(i).className = 'pt-msg'; $(i).textContent = ''; }); ['pt-cold', 'pt-cnew', 'pt-cnew2'].forEach(i => { $(i).value = ''; }); if(window.__pwEye) __pwEye.hideAll(); }
 function msg(id, t, ok){ $(id).className = 'pt-msg ' + (ok ? 'ok' : 'err'); $(id).textContent = t; }
 function busy(id, on, label){ const b = $(id); b.disabled = on; b.textContent = on ? 'Please wait…' : label; }
 const nice = e => e.code === 'auth/invalid-credential' ? 'Invalid email or password' : e.code === 'auth/user-not-found' ? 'No account with this email' :
@@ -1095,6 +1136,36 @@ $('pt-x').onclick = closeSheet;
 $('pt-sheet').addEventListener('click', e => { if(e.target === $('pt-sheet')) closeSheet(); });
 $('pt-to-up').onclick = () => openSheet(true);
 $('pt-to-in').onclick = () => openSheet(false);
+$('pt-to-chg').onclick = () => { if(!$('pt-cemail').value) $('pt-cemail').value = $('pt-email').value.trim(); openSheet('chg'); };
+$('pt-chg-back').onclick = () => { if(auth.currentUser) closeSheet(); else { $('pt-msg3').className = 'pt-msg'; $('pt-msg3').textContent = ''; openSheet(false); } };
+/* Change password — checks the current password with Firebase, then sets the new one (Firebase Authentication,
+   same project as every module). Passwords are never written to Firestore. */
+let changing = false;
+$('pt-go3').onclick = async () => {
+  const email = $('pt-cemail').value.trim(), cur = $('pt-cold').value, nw = $('pt-cnew').value, nw2 = $('pt-cnew2').value;
+  if(!email || !cur || !nw || !nw2){ msg('pt-msg3', 'Fill in all four boxes'); return; }
+  if(nw.length < 6){ msg('pt-msg3', 'New password must be at least 6 characters'); return; }
+  if(nw !== nw2){ msg('pt-msg3', 'New password and confirmation do not match'); return; }
+  if(nw === cur){ msg('pt-msg3', 'The new password is the same as the current one'); return; }
+  const was = auth.currentUser;
+  if(was && String(was.email || '').toLowerCase() !== email.toLowerCase()){ msg('pt-msg3', 'You are signed in as ' + was.email + '. Sign out first to change the password of another account.'); return; }
+  busy('pt-go3', true, 'Change password'); changing = true;
+  try{
+    let user = was;
+    if(was) await reauthenticateWithCredential(was, EmailAuthProvider.credential(email, cur));
+    else user = (await signInWithEmailAndPassword(auth, email, cur)).user;
+    await updatePassword(user, nw);
+    ['pt-cold', 'pt-cnew', 'pt-cnew2'].forEach(i => { $(i).value = ''; }); if(window.__pwEye) __pwEye.hideAll();
+    msg('pt-msg3', 'Password changed. Use the new password from now on — in every module.', true);
+    window.__portal.pwChanged = email;
+  }catch(e){
+    if(!was && auth.currentUser){ try{ await signOut(auth); }catch(_){} }       // nothing changed → stay signed out
+    msg('pt-msg3', e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/invalid-login-credentials' ? 'Email or current password is wrong' :
+      e.code === 'auth/requires-recent-login' ? 'Please sign in again, then change the password' : nice(e));
+  }
+  changing = false; busy('pt-go3', false, 'Change password'); render(auth.currentUser);
+};
+[['pt-cnew2', 'pt-go3']].forEach(([i, b]) => $(i).addEventListener('keydown', e => { if(e.key === 'Enter') $(b).click(); }));
 $('pt-go').onclick = async () => {
   const email = $('pt-email').value.trim(), pass = $('pt-pass').value;
   if(!email || !pass){ msg('pt-msg', 'Email and password required'); return; }
@@ -1120,12 +1191,14 @@ $('pt-pass').addEventListener('keydown', e => { if(e.key === 'Enter') $('pt-go')
 $('pt-pass2').addEventListener('keydown', e => { if(e.key === 'Enter') $('pt-go2').click(); });
 
 function render(user){
+  if(changing) return;                    // a password change is signing in / checking — it renders when it ends
   window.__portal.user = user ? (user.email || '') : null;
   const box = $('pt-user');
   if(user){
     if(next){ location.replace('./' + next); return; }
-    box.innerHTML = '<span>Signed in as <b></b></span><button class="pt-btn" id="pt-out" type="button">Sign out</button>';
+    box.innerHTML = '<span>Signed in as <b></b></span><button class="pt-btn pt-key" id="pt-chpw" type="button" title="Change password" aria-label="Change password"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg><span class="pt-bt">Password</span></button><button class="pt-btn" id="pt-out" type="button">Sign out</button>';
     box.querySelector('b').textContent = user.displayName || user.email;
+    $('pt-chpw').onclick = () => { $('pt-cemail').value = user.email || ''; openSheet('chg'); };
     $('pt-out').onclick = async () => { await signOut(auth); render(null); };
     $('pt-hint').textContent = 'Signed in — every module opens straight away';
   } else {
