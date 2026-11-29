@@ -1,4 +1,4 @@
-/* ═══ ITC Haridwar Utilities · shared module plumbing (4.0) ═══════════════════════════════════════════════════════
+/* ═══ ITC Haridwar Utilities · shared module plumbing (4.2) ═══════════════════════════════════════════════════════
    One file, used by every module page on this site (WTP, ETP, Electrical, Boiler, Steam, SOP, HVAC, and any new one).
    It gives a module three things, all from the SAME Firebase project as the PM module:
      1. Sign-in guard  — not signed in → sent to the home page (index.html) and brought straight back after sign-in.
@@ -22,7 +22,7 @@ import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/fi
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, deleteField } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-export const VERSION = '4.0';
+export const VERSION = '4.2';
 export const COLLECTION = 'itc_pm';
 // names the PM module already uses inside itc_pm — a new module may not take them as its prefix
 export const RESERVED = ['shared', 'pm', 'aic', 'passport', 'scandata', 'scanidx', 'motor', 'panel', 'complaint', 'admins', 'itc'];
@@ -36,7 +36,9 @@ export const HOME = new URL('index.html', ROOT).href;
 // this page's address relative to the top folder: 'wtp.html' or 'boiler/index.html'
 export function pagePath(){
   const here = new URL(location.href);
-  return decodeURIComponent(here.pathname.startsWith(ROOT.pathname) ? here.pathname.slice(ROOT.pathname.length) : here.pathname.split('/').pop()) || 'index.html';
+  const page = decodeURIComponent(here.pathname.startsWith(ROOT.pathname) ? here.pathname.slice(ROOT.pathname.length) : here.pathname.split('/').pop()) || 'index.html';
+  const t = here.searchParams.get('t');                       // 4.2: view.html?t=<tab> — come back to the same tab after signing in
+  return page + (t && /^[a-z][a-z0-9]{1,15}$/.test(t) ? '?t=' + t : '');
 }
 
 const NAME = /^[A-Za-z0-9_-]{1,100}$/;

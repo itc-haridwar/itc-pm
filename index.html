@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ITC Haridwar · Utilities Command Centre</title>
-<!-- 4.1.2 · HOME PAGE of the site (4.1: tile 09 EHS · 4.1.2: eye on password boxes, Change password). One tile per module; every module uses the same GitHub site, the same Firebase
+<!-- 4.2 · HOME PAGE of the site — 5 main tabs (Utility Dashboard, Learning, SOP & SWP, Preventive Maintenance, EHS);
+     the tabs inside Utility Dashboard and Learning are arranged by an admin with ⚙ Arrange tabs (saved in Firebase).
+     (4.1: EHS · 4.1.2: eye on password boxes, Change password). One tile per module; every module uses the same GitHub site, the same Firebase
      project (same firebase-config.js), the same sign-in and the same Firestore rules. The PM tile opens the PM sign-in
      page (pm-login.html). Tiles for modules that are not uploaded yet show "Coming soon" by themselves; as soon as
      the file (e.g. wtp.html) is on GitHub the tile opens it. To rename a tile or change its file, edit MODULES below. -->
@@ -92,6 +94,47 @@ a{color:inherit}
 @keyframes pt-rise{0%{opacity:0;transform:perspective(900px) translate3d(0,26px,-60px) rotateX(10deg)}100%{opacity:1;transform:none}}
 .pt-warp{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--wx,50%) var(--wy,50%),color-mix(in srgb,var(--wc,#00d9ff) 35%,transparent),rgba(6,10,20,.96) 55%);transition:opacity .28s ease}
 .pt-warp.on{opacity:1}
+/* 4.2 · main tabs with tabs inside */
+.pt-sec{gap:10px;flex-wrap:wrap;align-items:center}
+.pt-sec-l,.pt-sec-r{display:flex;align-items:center;gap:10px;min-width:0}
+.pt-back{appearance:none;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--text);font:700 10.5px/1 Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;padding:8px 11px;border-radius:10px;cursor:pointer}
+.pt-back:hover{border-color:var(--a)}
+.pt-sec h2#pt-sec-t{font-size:12px;color:var(--text)}
+.pt-arr{padding:7px 11px;font-size:10px}
+.pt-group{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 7px 0 -3px rgba(255,255,255,.045),0 13px 0 -6px rgba(255,255,255,.03),0 22px 44px -28px rgba(0,0,0,.95)}
+.pt-kids{display:flex;flex-wrap:wrap;gap:5px}
+.pt-kids span{font:600 10.5px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.1);color:var(--mut);background:rgba(255,255,255,.03)}
+.pt-kids span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:currentColor;opacity:.5;vertical-align:1px}
+.pt-kids span.on{color:#d9f7ff;border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.pt-kids span.on::before{background:var(--ok);opacity:1;box-shadow:0 0 6px var(--ok)}
+.pt-tile[data-state="check"] .pt-st{opacity:.6}
+.pt-add{appearance:none;font:inherit;text-align:left;cursor:pointer;border-style:dashed!important;background:rgba(255,255,255,.02)!important;align-items:flex-start}
+.pt-add .pt-name{font-size:22px}
+.pt-empty{grid-column:1/-1;color:var(--mut);font-size:13px;padding:22px 4px}
+.pt-edcard{max-width:620px;max-height:calc(100dvh - 32px);overflow:auto}
+.ed-t{border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px;margin:12px 0;background:rgba(255,255,255,.025)}
+.ed-h{display:flex;align-items:center;gap:9px}
+.ed-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);flex:none}
+.ed-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ed-type{font:700 9px/1 'JetBrains Mono',monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.pt-edcard input,.pt-edcard select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--text);padding:9px 10px;border-radius:9px;font:500 13px Inter,sans-serif;outline:none;min-width:0}
+.pt-edcard input:focus,.pt-edcard select:focus{border-color:var(--a)}
+.pt-edcard select option{background:#0d1426;color:var(--text)}
+.ed-name{font-weight:700!important;flex:1}
+.ed-desc{margin-top:8px}
+.ed-kids{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.ed-k{border-left:2px solid rgba(255,255,255,.12);padding:4px 0 4px 10px;display:flex;flex-direction:column;gap:6px}
+.ed-r1{display:flex;gap:6px;align-items:center}
+.ed-r3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr);gap:6px}
+.ed-r3 .ed-kmove{grid-column:1/-1}
+.ed-r4{font-size:11px;color:var(--mut);line-height:1.5;word-break:break-word}
+.ed-r4 a{color:var(--a)}
+.ed-r4 code{font-family:'JetBrains Mono',monospace;color:var(--dim)}
+.ed-b{appearance:none;flex:none;width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font-size:14px}
+.ed-b[disabled]{opacity:.3;cursor:default}
+.ed-b.del:hover{border-color:#ff5c7a;color:#ff8aa5}
+.ed-add{appearance:none;margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--a) 50%,transparent);background:rgba(0,217,255,.05);color:var(--a);font:700 11px/1 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+@media (max-width:600px){ .ed-r3{grid-template-columns:1fr 1fr} .ed-r3 .ed-kfile{grid-column:1/-1} .pt-sec-r #pt-hint{display:none} }
 .pt-foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:11.5px;color:var(--mut)}
 .pt-foot a{color:var(--dim)}
 
@@ -165,14 +208,15 @@ input::-ms-reveal,input::-ms-clear{display:none}
   <section class="pt-hero">
     <div class="pt-kick">Engineering &amp; Utilities · Foods Division</div>
     <h1 class="pt-h1">Utilities Command Centre</h1>
-    <p class="pt-lead">One home for every utilities system: power, water, effluent, boilers, steam, HVAC, procedures, EHS and preventive maintenance. Same sign-in everywhere.</p>
+    <p class="pt-lead">One home for the utilities: the utility dashboards, learning, procedures, preventive maintenance and EHS. Same sign-in everywhere.</p>
     <div class="pt-meta"><span class="pt-chip" id="pt-count"><i></i>Checking modules…</span><span class="pt-chip now" id="pt-now" hidden><i></i><span></span></span><span class="pt-chip" id="pt-date"></span></div>
   </section>
 
-  <div class="pt-sec"><h2>Modules</h2><span id="pt-hint">Tap a module to open it</span></div>
+  <div class="pt-sec" id="pt-sec"><div class="pt-sec-l"><button class="pt-back" id="pt-back" type="button" hidden>← All modules</button><h2 id="pt-sec-t">Modules</h2></div>
+    <div class="pt-sec-r"><span id="pt-hint">Tap a module to open it</span><button class="pt-btn pt-arr" id="pt-arrange" type="button" hidden>⚙ Arrange tabs</button></div></div>
   <section class="pt-grid" id="pt-grid" aria-label="Modules"></section>
 
-  <footer class="pt-foot"><span>Portal 4.1.2 · one site, one Firebase, one sign-in for all modules</span><span><a href="./pm-login.html">PM sign-in</a></span></footer>
+  <footer class="pt-foot"><span>Portal 4.2 · one site, one Firebase, one sign-in for all modules</span><span><a href="./pm-login.html">PM sign-in</a></span></footer>
 </div>
 
 <div class="pt-sheet" id="pt-sheet" hidden>
@@ -207,84 +251,314 @@ input::-ms-reveal,input::-ms-clear{display:none}
     </div>
   </div>
 </div>
+<div class="pt-sheet" id="pt-ed" hidden>
+  <div class="pt-card pt-edcard" role="dialog" aria-modal="true" aria-labelledby="pt-ed-t">
+    <button class="pt-x" type="button" id="pt-ed-x" aria-label="Close">×</button>
+    <h3 id="pt-ed-t">Arrange tabs</h3><p>The 5 main tabs and the tabs inside them. Saved for everyone in Firebase.</p>
+    <div id="pt-ed-body"></div>
+    <button class="pt-btn pri" type="button" id="pt-ed-save">Save for everyone</button>
+    <div class="pt-msg" id="pt-ed-msg"></div>
+    <div class="pt-links"><a id="pt-ed-reset">Reset to the starting layout</a></div>
+  </div>
+</div>
 <div class="pt-warp" id="pt-warp"></div>
 <div class="pt-toast" id="pt-toast" role="status"></div>
 
 <script>
-/* ═══ MODULES — edit here to rename a tile or point it to another file ═══
-   file  : the page on GitHub (same folder as this page). The tile opens it once that file exists.
-   state : 'live' = always open · 'auto' = open if the file is on GitHub, otherwise "Coming soon"
-   prefix: the module's own data area in Firebase — documents itc_pm/<prefix>_… (never shared with another module) */
-window.MODULES = [
-  { key: 'electrical', no: '01', name: 'Electrical', desc: 'Solar · RAW power · power trading & wheeling dashboard', file: 'electrical.html', state: 'auto', prefix: 'elec', c: '#facc15',
-    icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>' },
-  { key: 'wtp', no: '02', name: 'WTP', desc: 'Water treatment plant dashboard', file: 'wtp.html', state: 'auto', prefix: 'wtp', c: '#38bdf8',
-    icon: '<path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/><path d="M9 15a3 3 0 0 0 3 3"/>' },
-  { key: 'etp', no: '03', name: 'ETP', desc: 'Effluent treatment plant dashboard', file: 'etp.html', state: 'auto', prefix: 'etp', c: '#34d399',
-    icon: '<path d="M9 2h6M10 2v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 8V2"/><path d="M7 15c2-1.2 3.5 1.2 5 0s3-1.2 5 0"/>' },
-  { key: 'boiler', no: '04', name: 'Boiler', desc: 'Boiler learning & performance analysis', file: 'boiler.html', state: 'auto', prefix: 'boiler', c: '#fb923c',
-    icon: '<path d="M12 2c1.5 4 6 6 6 11.5a6 6 0 0 1-12 0C6 10 8 8 9 6c.8 2 2.2 3 3 4.5.6-2.6.4-5.6 0-8.5z"/>' },
-  { key: 'steam', no: '05', name: 'Steam', desc: 'Steam generation, distribution & loss dashboard', file: 'steam.html', state: 'auto', prefix: 'steam', c: '#a5b4fc',
-    icon: '<path d="M7 21c-2-2.2 2-4.4 0-6.6s2-4.4 0-6.6M12 21c-2-2.2 2-4.4 0-6.6s2-4.4 0-6.6M17 21c-2-2.2 2-4.4 0-6.6s2-4.4 0-6.6"/>' },
-  { key: 'sop', no: '06', name: 'SOP & SWP', desc: 'All standard operating & safe work procedures', file: 'sop.html', state: 'auto', prefix: 'sop', c: '#c084fc',
-    icon: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>' },
-  { key: 'hvac', no: '07', name: 'HVAC', desc: 'HVAC learning & performance', file: 'hvac.html', state: 'auto', prefix: 'hvac', c: '#22d3ee',
-    icon: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/>' },
-  { key: 'pm', no: '08', name: 'Preventive Maintenance', desc: 'Motor PM · Panel PM · Complaints · Asset integrity · Factory passport', file: 'pm-login.html', state: 'live', prefix: '(PM documents)', c: '#00d9ff',
-    icon: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>' },
-  { key: 'ehs', no: '09', name: 'EHS', desc: 'ITC EHS guidelines · round checks · records · audit prep', file: 'ehs.html', state: 'auto', prefix: 'ehs', c: '#2dd4bf',
-    icon: '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8"/>' }
-];
+/* ═══ 4.2 · TABS — the 5 main tabs of the Utilities Command Centre ══════════════════════════════════════════════
+   type 'group' → opens its inside tabs · type 'page' → opens one page · live:true → always open (PM)
+   An inside tab (and SOP, EHS) opens, in this order:
+     1. an HTML file an admin uploaded into Firebase for it  → view.html?t=<key>   (private: needs the sign-in)
+     2. the page on GitHub, <file> (default <key>.html)        → e.g. wtp.html
+     3. otherwise it shows "Coming soon".
+   Admins change the inside tabs with ⚙ Arrange tabs (saved in Firebase: itc_pm/portal_config). The list below is
+   the starting layout, used until an admin saves one. */
+window.PORTAL_DEFAULT = { v: 1, tiles: [
+  { key: 'utility', type: 'group', name: 'Utility Dashboard', desc: '', c: '#38bdf8', icon: 'grid', children: [
+    { key: 'electrical', name: 'Electrical', desc: 'Solar · RAW power · power trading & wheeling', file: 'electrical.html', c: '#facc15', icon: 'bolt' },
+    { key: 'wtp', name: 'WTP', desc: 'Water treatment plant', file: 'wtp.html', c: '#38bdf8', icon: 'drop' },
+    { key: 'etp', name: 'ETP', desc: 'Effluent treatment plant', file: 'etp.html', c: '#34d399', icon: 'flask' },
+    { key: 'hvac', name: 'HVAC', desc: 'Chillers · cooling towers · AHUs', file: 'hvac.html', c: '#22d3ee', icon: 'snow' },
+    { key: 'steam', name: 'Steam', desc: 'Generation, distribution & losses', file: 'steam.html', c: '#a5b4fc', icon: 'steam' } ] },
+  { key: 'learning', type: 'group', name: 'Learning', desc: '', c: '#fb923c', icon: 'book', children: [
+    { key: 'boiler', name: 'Boiler', desc: 'Boiler learning & performance analysis', file: 'boiler.html', c: '#fb923c', icon: 'flame' } ] },
+  { key: 'sop', type: 'page', name: 'SOP & SWP', desc: 'All standard operating & safe work procedures', file: 'sop.html', c: '#c084fc', icon: 'doc' },
+  { key: 'pm', type: 'page', name: 'Preventive Maintenance', desc: 'Motor PM · Panel PM · Complaints · Asset integrity · Factory passport', file: 'pm-login.html', live: true, c: '#00d9ff', icon: 'gear' },
+  { key: 'ehs', type: 'page', name: 'EHS', desc: 'ITC EHS guidelines · round checks · records · audit prep', file: 'ehs.html', c: '#2dd4bf', icon: 'shield' }
+] };
+window.PORTAL_ICONS = {
+  grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+  book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V4.5M8 7h8M8 11h6"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  drop: '<path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  flask: '<path d="M9 2h6M10 2v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 8V2"/><path d="M7 15c2-1.2 3.5 1.2 5 0s3-1.2 5 0"/>',
+  snow: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/>',
+  steam: '<path d="M7 21c-2-2.2 2-4.4 0-6.6s2-4.4 0-6.6M12 21c-2-2.2 2-4.4 0-6.6s2-4.4 0-6.6M17 21c-2-2.2 2-4.4 0-6.6s2-4.4 0-6.6"/>',
+  flame: '<path d="M12 2c1.5 4 6 6 6 11.5a6 6 0 0 1-12 0C6 10 8 8 9 6c.8 2 2.2 3 3 4.5.6-2.6.4-5.6 0-8.5z"/>',
+  doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  shield: '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',
+  wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
+  fuel: '<path d="M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M3 21h12M14 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 7h4"/>',
+  cap: '<path d="M2 9.5 12 4l10 5.5L12 15z"/><path d="M6 11.7V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.3M22 9.5V15"/>',
+  dot: '<circle cx="12" cy="12" r="7"/>'
+};
+window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', '#fb923c', '#c084fc', '#f472b6', '#2dd4bf', '#00d9ff'];
 (function(){
   'use strict';
-  var D = document, grid = D.getElementById('pt-grid'), status = {};
-  window.__portal = { status: status, version: '4.1.2' };
+  var D = document, grid = D.getElementById('pt-grid'), I = window.PORTAL_ICONS;
+  var S = { cfg: null, files: {}, uploads: {}, upLoaded: false, signed: null, admin: false, group: null, pending: null };
+  var status = {};
+  window.__portal = { status: status, version: '4.2', user: undefined };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(html, ms){ var t = D.getElementById('pt-toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(t.__h); t.__h = setTimeout(function(){ t.classList.remove('on'); }, ms || 4200); }
   window.__ptToast = toast;
-  // tiles
-  MODULES.forEach(function(m, i){
-    var a = D.createElement('a'); a.className = 'pt-tile'; a.href = './' + m.file; a.setAttribute('data-key', m.key); a.style.setProperty('--c', m.c); a.style.setProperty('--i', i);
-    a.setAttribute('data-state', m.state === 'live' ? 'live' : 'check');
-    a.innerHTML = '<div class="pt-row"><span class="pt-no">' + m.no + '</span><span class="pt-st">' + (m.state === 'live' ? '● Live' : '…') + '</span></div>' +
-      '<div class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + m.icon + '</svg></div>' +
-      '<div class="pt-name">' + m.name + '</div><div class="pt-desc">' + m.desc + '</div><div class="pt-go">' + (m.state === 'live' ? 'Open' : 'Open') + '</div>';
-    a.setAttribute('aria-label', m.name + ' — ' + m.desc);
-    status[m.key] = m.state === 'live' ? 'live' : 'check';
-    a.addEventListener('pointermove', function(e){ var r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-    a.addEventListener('click', function(e){
-      var st = a.getAttribute('data-state');
-      if(st === 'soon'){ e.preventDefault(); toast('<b>' + m.name + '</b> is not uploaded yet. Upload <code>' + m.file + '</code> to GitHub (same place as index.html) and this tile opens it.'); return; }
-      if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-      e.preventDefault();
-      // signed out: ask for the one sign-in here, then go to the module (the PM tile keeps its own sign-in page)
-      if(m.state !== 'live' && window.__portal.user === null && window.__ptAsk){ window.__ptAsk(m.file); return; }
-      var r = a.getBoundingClientRect(), w = D.getElementById('pt-warp');
-      w.style.setProperty('--wx', (r.left + r.width / 2) + 'px'); w.style.setProperty('--wy', (r.top + r.height / 2) + 'px'); w.style.setProperty('--wc', m.c);
-      a.classList.add('go'); w.classList.add('on');
-      setTimeout(function(){ location.href = a.href; }, 260);
-    });
-    grid.appendChild(a);
-  });
-  // coming back with the browser "back" button: clear the warp
-  window.addEventListener('pageshow', function(){ D.getElementById('pt-warp').classList.remove('on'); [].forEach.call(D.querySelectorAll('.pt-tile.go'), function(t){ t.classList.remove('go'); }); });
-  // which modules are on GitHub? (a quick HEAD request per file; a tile turns "Ready" as soon as its file is uploaded)
-  function count(){
-    var live = 0, ready = 0, soon = 0; MODULES.forEach(function(m){ var s = status[m.key]; if(s === 'live') live++; else if(s === 'ready') ready++; else if(s === 'soon') soon++; });
-    D.getElementById('pt-count').innerHTML = '<i></i>' + live + ' live' + (ready ? ' · ' + ready + ' ready' : '') + (soon ? ' · ' + soon + ' coming soon' : '');
-  }
-  var pending = 0;
-  MODULES.forEach(function(m){
-    if(m.state === 'live') return; pending++;
-    var tile = grid.querySelector('[data-key="' + m.key + '"]');
-    function set(s){ status[m.key] = s; tile.setAttribute('data-state', s); tile.querySelector('.pt-st').textContent = s === 'ready' ? 'Ready' : s === 'soon' ? 'Coming soon' : 'Open';
-      tile.querySelector('.pt-go').textContent = s === 'soon' ? 'Not uploaded yet' : 'Open'; pending--; if(!pending) count(); }
+  var KEY_RE = /^[a-z][a-z0-9]{1,15}$/, FILE_RE = /^([a-z0-9_-]+\/)?[a-z0-9_-]+\.html$/i;
+  var RESERVED = ['shared', 'pm', 'aic', 'passport', 'scandata', 'scanidx', 'motor', 'panel', 'complaint', 'admins', 'itc', 'portal', 'demo'];
+  // ── configuration: Firebase copy (admin-saved) → this phone's last copy → the built-in layout ──
+  function valid(c){
     try{
-      fetch('./' + m.file, { method: 'HEAD', cache: 'no-store' }).then(function(r){ set(r.ok ? 'ready' : 'soon'); }, function(){ set('ready'); });
-    }catch(e){ set('ready'); }
+      if(!c || !Array.isArray(c.tiles) || !c.tiles.length || c.tiles.length > 12) return false;
+      var keys = {};
+      return c.tiles.every(function(t){
+        if(!t || !t.key || !t.name || keys[t.key]) return false; keys[t.key] = 1;
+        if(t.type === 'group') return Array.isArray(t.children) && t.children.every(function(k){ if(!k || !KEY_RE.test(k.key) || !k.name || keys[k.key] || (k.file && !FILE_RE.test(k.file))) return false; keys[k.key] = 1; return true; });
+        return t.type === 'page' && (!t.file || FILE_RE.test(t.file));
+      }) && c.tiles.some(function(t){ return t.key === 'pm'; });
+    }catch(e){ return false; }
+  }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function initial(){ try{ var c = JSON.parse(lsGet('pt-config') || 'null'); if(valid(c)) return c; }catch(e){} return JSON.parse(JSON.stringify(window.PORTAL_DEFAULT)); }
+  S.cfg = initial();
+  // ── what is available ──
+  function fileOf(x){ return x.file || (x.key + '.html'); }
+  function leafTarget(x){
+    if(x.live) return fileOf(x);
+    if(S.uploads[x.key]) return 'view.html?t=' + x.key;
+    if(S.files[fileOf(x)] === true) return fileOf(x);
+    return null;
+  }
+  function leafState(x){
+    if(x.live) return 'live';
+    if(leafTarget(x)) return 'ready';
+    var f = S.files[fileOf(x)];
+    if(f === undefined || S.signed === null || (S.signed && !S.upLoaded)) return 'check';
+    return 'soon';
+  }
+  function tileState(t){
+    if(t.type !== 'group') return leafState(t);
+    var st = t.children.map(leafState);
+    return st.indexOf('live') >= 0 ? 'live' : st.indexOf('ready') >= 0 ? 'ready' : st.indexOf('check') >= 0 ? 'check' : 'soon';
+  }
+  var RANK = { live: 0, ready: 1, check: 2, soon: 3 };
+  function sorted(list, fn){ return list.map(function(x, i){ return { x: x, i: i, r: RANK[fn(x)] }; }).sort(function(a, b){ return a.r - b.r || a.i - b.i; }).map(function(o){ return o.x; }); }
+  function checkFiles(){
+    var want = {};
+    S.cfg.tiles.forEach(function(t){ if(t.type === 'group') t.children.forEach(function(k){ want[fileOf(k)] = 1; }); else if(!t.live) want[fileOf(t)] = 1; });
+    Object.keys(want).forEach(function(f){
+      if(S.files[f] !== undefined) return;
+      S.files[f] = undefined;
+      try{ fetch('./' + f, { method: 'HEAD', cache: 'no-store' }).then(function(r){ S.files[f] = !!r.ok; render(); }, function(){ S.files[f] = true; render(); }); }
+      catch(e){ S.files[f] = true; }
+    });
+  }
+  // ── drawing ──
+  function svg(name){ return '<svg viewBox="0 0 24 24">' + (I[name] || I.dot) + '</svg>'; }
+  function groupDesc(t){ return t.desc || t.children.map(function(k){ return k.name; }).join(' · ') || 'No tabs yet'; }
+  function stLabel(t, s){
+    if(t.type === 'group'){ var n = t.children.length, r = t.children.filter(function(k){ return /live|ready/.test(leafState(k)); }).length;
+      return n ? (r ? r + ' of ' + n + ' ready' : s === 'check' ? '…' : 'Coming soon') : 'Empty'; }
+    return s === 'live' ? '● Live' : s === 'ready' ? 'Ready' : s === 'check' ? '…' : 'Coming soon';
+  }
+  function tileHtml(t, i, isGroup, parent){
+    var s = isGroup ? tileState(t) : leafState(t);
+    var a = '<a class="pt-tile' + (isGroup ? ' pt-group' : '') + '" data-key="' + esc(t.key) + '" data-state="' + s + '" data-type="' + (isGroup ? 'group' : 'page') + '"' +
+      ' href="' + esc(isGroup ? '#' + t.key : (leafTarget(t) ? './' + leafTarget(t) : '#')) + '" style="--c:' + esc(t.c || '#00d9ff') + ';--i:' + i + '" aria-label="' + esc(t.name) + '">';
+    var kids = '';
+    if(isGroup) kids = '<div class="pt-kids">' + t.children.map(function(k){ var ks = leafState(k); return '<span class="' + (ks === 'ready' || ks === 'live' ? 'on' : '') + '">' + esc(k.name) + '</span>'; }).join('') + '</div>';
+    var no = isGroup ? (t.children.length + ' tab' + (t.children.length === 1 ? '' : 's')) : parent ? String(parent.children.indexOf(t) + 1).padStart(2, '0') : (t.live ? 'Module' : 'Tab');
+    return a + '<div class="pt-row"><span class="pt-no">' + no + '</span><span class="pt-st">' + stLabel(t, s) + '</span></div>' +
+      '<div class="pt-ico" aria-hidden="true">' + svg(t.icon) + '</div><div class="pt-name">' + esc(t.name) + '</div>' +
+      '<div class="pt-desc">' + esc(isGroup ? groupDesc(t) : t.desc || '') + '</div>' + kids +
+      '<div class="pt-go">' + (isGroup ? 'Open · ' + t.children.length + ' tab' + (t.children.length === 1 ? '' : 's') : s === 'soon' ? 'Not uploaded yet' : 'Open') + '</div></a>';
+  }
+  function count(){
+    var c = { live: 0, ready: 0, check: 0, soon: 0 };
+    S.cfg.tiles.forEach(function(t){ var s = tileState(t); status[t.key] = s; c[s]++; });
+    S.cfg.tiles.forEach(function(t){ if(t.type === 'group') t.children.forEach(function(k){ status[k.key] = leafState(k); }); });
+    D.getElementById('pt-count').innerHTML = '<i></i>' + c.live + ' live' + (c.ready ? ' · ' + c.ready + ' ready' : '') + (c.soon ? ' · ' + c.soon + ' coming soon' : '');
+  }
+  function render(){
+    var g = S.group && S.cfg.tiles.filter(function(t){ return t.key === S.group && t.type === 'group'; })[0];
+    if(S.group && !g) S.group = null;
+    var html = '';
+    if(g){
+      html = sorted(g.children, leafState).map(function(k, i){ return tileHtml(k, i, false, g); }).join('');
+      if(S.admin) html += '<button type="button" class="pt-tile pt-add" data-add="' + esc(g.key) + '" style="--c:' + esc(g.c) + '"><div class="pt-ico" aria-hidden="true">' + svg('dot') + '</div><div class="pt-name">＋ Add a tab</div><div class="pt-desc">New inside tab in ' + esc(g.name) + ' — then upload its HTML here, or put its page on GitHub.</div></button>';
+      if(!g.children.length && !S.admin) html = '<div class="pt-empty">No tabs in ' + esc(g.name) + ' yet.</div>';
+      D.getElementById('pt-sec-t').textContent = g.name;
+      grid.setAttribute('aria-label', g.name);
+    } else {
+      html = sorted(S.cfg.tiles, tileState).map(function(t, i){ return tileHtml(t, i, t.type === 'group'); }).join('');
+      D.getElementById('pt-sec-t').textContent = 'Modules';
+      grid.setAttribute('aria-label', 'Modules');
+    }
+    grid.innerHTML = html;
+    grid.classList.toggle('in-group', !!g);
+    D.getElementById('pt-back').hidden = !g;
+    D.getElementById('pt-arrange').hidden = !S.admin;
+    count();
+    window.__portal.group = S.group; window.__portal.config = S.cfg;
+  }
+  function openGroup(k){ S.group = k || null; render(); if(k){ var sec = D.getElementById('pt-sec'); if(sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if(!h) S.pushed = false; openGroup(S.cfg.tiles.some(function(t){ return t.key === h && t.type === 'group'; }) ? h : null); });
+  D.getElementById('pt-back').onclick = function(){
+    if(S.pushed){ S.pushed = false; history.back(); return; }          // we opened the group here: step back
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} openGroup(null);   // arrived with #group in the link
+  };
+  function find(key){ var r = null; S.cfg.tiles.forEach(function(t){ if(t.key === key) r = { x: t, p: null }; if(t.type === 'group') t.children.forEach(function(k){ if(k.key === key) r = { x: k, p: t }; }); }); return r; }
+  function go(a, target, c){
+    var r = a.getBoundingClientRect(), w = D.getElementById('pt-warp');
+    w.style.setProperty('--wx', (r.left + r.width / 2) + 'px'); w.style.setProperty('--wy', (r.top + r.height / 2) + 'px'); w.style.setProperty('--wc', c || '#00d9ff');
+    a.classList.add('go'); w.classList.add('on');
+    setTimeout(function(){ location.href = './' + target; }, 260);
+  }
+  grid.addEventListener('pointermove', function(e){ var a = e.target.closest && e.target.closest('.pt-tile'); if(!a) return; var r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  grid.addEventListener('click', function(e){
+    var add = e.target.closest && e.target.closest('[data-add]'); if(add){ e.preventDefault(); if(window.__ptEditor) window.__ptEditor.open(add.getAttribute('data-add'), true); return; }
+    var a = e.target.closest && e.target.closest('.pt-tile'); if(!a) return;
+    var f = find(a.getAttribute('data-key')); if(!f) return;
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    if(a.getAttribute('data-type') === 'group'){ if(location.hash !== '#' + f.x.key){ S.pushed = true; location.hash = f.x.key; } else openGroup(f.x.key); return; }
+    var x = f.x, st = leafState(x), target = leafTarget(x);
+    if(x.live){ go(a, target, x.c); return; }
+    if(S.signed === false && window.__ptAsk){ window.__ptAsk(null, x.name, x.key); return; }       // sign in here first, then it opens (an uploaded HTML is known only after sign-in)
+    if(!target){
+      if(S.admin) toast('<b>' + esc(x.name) + '</b> has nothing to open yet. <a href="./view.html?t=' + esc(x.key) + '">Upload its HTML now ›</a> — or put <code>' + esc(fileOf(x)) + '</code> on GitHub.', 7000);
+      else toast('<b>' + esc(x.name) + '</b> is not ready yet' + (st === 'check' ? ' — still checking.' : '. An admin uploads its page.'));
+      return;
+    }
+    go(a, target, x.c);
   });
-  if(!pending) count();
+  window.addEventListener('pageshow', function(){ D.getElementById('pt-warp').classList.remove('on'); [].forEach.call(D.querySelectorAll('.pt-tile.go'), function(t){ t.classList.remove('go'); }); });
+  // ── called by the sign-in script ──
+  window.__portalUI = {
+    get: function(){ return S; },
+    find: find, leafTarget: leafTarget, fileOf: fileOf, valid: valid, esc: esc, svg: svg, RESERVED: RESERVED, KEY_RE: KEY_RE, FILE_RE: FILE_RE, render: render,
+    nameOf: function(target){ var n = ''; S.cfg.tiles.forEach(function(t){ var all = t.type === 'group' ? t.children : [t]; all.forEach(function(x){ if(target === fileOf(x) || target === 'view.html?t=' + x.key) n = x.name; }); }); return n || target; },
+    setSigned: function(on, admin){ S.signed = !!on; S.admin = !!(on && admin); if(!on){ S.uploads = {}; S.upLoaded = false; } render(); },
+    setConfig: function(c, save){ if(!valid(c)) return false; S.cfg = c; if(save !== false) lsSet('pt-config', JSON.stringify(c)); checkFiles(); render(); return true; },
+    setUploads: function(u){ S.uploads = u || {}; S.upLoaded = true; render(); if(S.pending){ var p = S.pending; S.pending = null; var f = find(p); if(f){ var t = leafTarget(f.x); if(t) location.href = './' + t; else toast('<b>' + esc(f.x.name) + '</b> is not ready yet.'); } } },
+    pend: function(key){ S.pending = key; }
+  };
+  checkFiles(); render();
+  var h0 = location.hash.slice(1); if(h0 && S.cfg.tiles.some(function(t){ return t.key === h0 && t.type === 'group'; })) openGroup(h0);
   var dt = new Date(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   D.getElementById('pt-date').textContent = DAY[dt.getDay()] + ' · ' + String(dt.getDate()).padStart(2, '0') + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + dt.getFullYear();
+})();
+</script>
+<script>
+/* ═══ 4.2 · ⚙ Arrange tabs (admin) — rename the 5 main tabs, add / rename / move / remove the tabs inside
+   Utility Dashboard and Learning. Saved for everyone in Firebase (itc_pm/portal_config) by window.__portalSave. ═══ */
+(function(){
+  'use strict';
+  var D = document, U = window.__portalUI, esc = U.esc, E = { cfg: null, focus: null };
+  var ICONS = Object.keys(window.PORTAL_ICONS), COLS = window.PORTAL_COLOURS;
+  var $ = function(id){ return D.getElementById(id); };
+  function groups(){ return E.cfg.tiles.filter(function(t){ return t.type === 'group'; }); }
+  function sync(){                        // form → E.cfg
+    [].forEach.call(D.querySelectorAll('#pt-ed-body .ed-t'), function(sec){
+      var t = E.cfg.tiles.filter(function(x){ return x.key === sec.getAttribute('data-k'); })[0]; if(!t) return;
+      t.name = sec.querySelector('.ed-name').value.trim(); t.desc = sec.querySelector('.ed-desc').value.trim();
+      [].forEach.call(sec.querySelectorAll('.ed-k'), function(row, i){
+        var k = t.children[i]; if(!k) return;
+        k.name = row.querySelector('.ed-kname').value.trim(); k.desc = row.querySelector('.ed-kdesc').value.trim();
+        var f = row.querySelector('.ed-kfile').value.trim(); if(f) k.file = f; else delete k.file;
+        k.icon = row.querySelector('.ed-kicon').value; k.c = row.querySelector('.ed-kcol').value;
+      });
+    });
+  }
+  function opt(list, v, lbl){ return list.map(function(x){ return '<option value="' + esc(x) + '"' + (x === v ? ' selected' : '') + '>' + esc(lbl ? lbl(x) : x) + '</option>'; }).join(''); }
+  function draw(){
+    var body = $('pt-ed-body');
+    body.innerHTML = E.cfg.tiles.map(function(t){
+      var g = t.type === 'group';
+      return '<section class="ed-t" data-k="' + esc(t.key) + '"><div class="ed-h"><span class="ed-ico" style="--c:' + esc(t.c) + '">' + U.svg(t.icon) + '</span>' +
+        '<input class="ed-name" value="' + esc(t.name) + '" aria-label="Name of the main tab"' + (t.live ? '' : '') + '><span class="ed-type">' + (g ? t.children.length + ' tab' + (t.children.length === 1 ? '' : 's') : t.live ? 'live module' : 'page') + '</span></div>' +
+        '<input class="ed-desc" value="' + esc(t.desc || '') + '" placeholder="' + (g ? 'Short description (empty = names of its tabs)' : 'Short description') + '" aria-label="Description">' +
+        (g ? '<div class="ed-kids">' + t.children.map(function(k, i){
+          var isNew = !k.key;
+          return '<div class="ed-k" data-i="' + i + '"><div class="ed-r1"><input class="ed-kname" value="' + esc(k.name) + '" placeholder="Tab name, e.g. Compressed air" aria-label="Tab name">' +
+            '<button type="button" class="ed-b" data-act="up" data-g="' + esc(t.key) + '" data-i="' + i + '" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button>' +
+            '<button type="button" class="ed-b" data-act="down" data-g="' + esc(t.key) + '" data-i="' + i + '" aria-label="Move down"' + (i < t.children.length - 1 ? '' : ' disabled') + '>↓</button>' +
+            '<button type="button" class="ed-b del" data-act="del" data-g="' + esc(t.key) + '" data-i="' + i + '" aria-label="Remove">✕</button></div>' +
+            '<input class="ed-kdesc" value="' + esc(k.desc || '') + '" placeholder="Short description" aria-label="Tab description">' +
+            '<div class="ed-r3"><input class="ed-kfile" value="' + esc(k.file || '') + '" placeholder="' + esc((k.key || 'name') + '.html') + ' (GitHub page)" aria-label="GitHub page file name">' +
+            '<select class="ed-kicon" aria-label="Icon">' + opt(ICONS, k.icon || 'dot') + '</select>' +
+            '<select class="ed-kcol" aria-label="Colour" style="color:' + esc(k.c || COLS[0]) + '">' + opt(COLS, k.c || COLS[0], function(c){ return '● ' + c; }) + '</select>' +
+            (groups().length > 1 ? '<select class="ed-kmove" data-g="' + esc(t.key) + '" data-i="' + i + '" aria-label="Move to another main tab"><option value="">Move to…</option>' + groups().filter(function(x){ return x.key !== t.key; }).map(function(x){ return '<option value="' + esc(x.key) + '">' + esc(x.name) + '</option>'; }).join('') + '</select>' : '') + '</div>' +
+            '<div class="ed-r4">' + (isNew ? 'New tab — its id is set when you save' : 'id <b>' + esc(k.key) + '</b> · opens an HTML uploaded here first, else <code>' + esc(k.file || k.key + '.html') + '</code> from GitHub · <a href="./view.html?t=' + esc(k.key) + '">Upload HTML ›</a>') + '</div></div>';
+        }).join('') + '</div><button type="button" class="ed-add" data-act="add" data-g="' + esc(t.key) + '">＋ Add a tab to ' + esc(t.name) + '</button>' : '') + '</section>';
+    }).join('');
+    if(E.focus){ var f = E.focus; E.focus = null; setTimeout(function(){ var el = D.querySelector('#pt-ed-body .ed-t[data-k="' + f.g + '"] .ed-k[data-i="' + f.i + '"] .ed-kname'); if(el){ el.focus(); el.scrollIntoView({ block: 'center' }); } }, 40); }
+  }
+  function msg(t, ok){ var m = $('pt-ed-msg'); m.className = 'pt-msg ' + (ok ? 'ok' : 'err'); m.textContent = t; }
+  function slug(name, used){
+    var s = String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14); if(!/^[a-z]/.test(s)) s = 't' + s; if(s.length < 2) s += 'x';
+    if(U.RESERVED.indexOf(s) >= 0) s += 'x';
+    var k = s, n = 2; while(used[k]){ k = s.slice(0, 14) + n; n++; } return k;
+  }
+  $('pt-ed-body').addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-act]'); if(!b) return;
+    sync();
+    var g = E.cfg.tiles.filter(function(x){ return x.key === b.getAttribute('data-g'); })[0], i = +b.getAttribute('data-i'), a = b.getAttribute('data-act'); if(!g) return;
+    if(a === 'up' && i > 0){ var t = g.children[i]; g.children[i] = g.children[i - 1]; g.children[i - 1] = t; }
+    else if(a === 'down' && i < g.children.length - 1){ var t2 = g.children[i]; g.children[i] = g.children[i + 1]; g.children[i + 1] = t2; }
+    else if(a === 'del'){ var k = g.children[i]; if(!confirm('Remove the tab "' + (k.name || 'new tab') + '"?' + (k.key ? '\n\nIts uploaded HTML stays in Firebase and comes back if a tab with id "' + k.key + '" is added again.' : ''))) return; g.children.splice(i, 1); }
+    else if(a === 'add'){ g.children.push({ name: '', desc: '', icon: 'dot', c: g.c || COLS[0] }); E.focus = { g: g.key, i: g.children.length - 1 }; }
+    draw();
+  });
+  $('pt-ed-body').addEventListener('change', function(e){
+    var s = e.target; if(!s.classList.contains('ed-kmove') || !s.value) return;
+    sync();
+    var from = E.cfg.tiles.filter(function(x){ return x.key === s.getAttribute('data-g'); })[0], to = E.cfg.tiles.filter(function(x){ return x.key === s.value; })[0];
+    if(!from || !to) return; var k = from.children.splice(+s.getAttribute('data-i'), 1)[0]; to.children.push(k); draw();
+  });
+  function open(groupKey, addNew){
+    E.cfg = JSON.parse(JSON.stringify(U.get().cfg));
+    if(addNew){ var g = E.cfg.tiles.filter(function(x){ return x.key === groupKey; })[0]; if(g){ g.children.push({ name: '', desc: '', icon: 'dot', c: g.c || COLS[0] }); E.focus = { g: g.key, i: g.children.length - 1 }; } }
+    $('pt-ed-msg').className = 'pt-msg'; $('pt-ed-msg').textContent = '';
+    draw(); $('pt-ed').hidden = false;
+    if(groupKey && !addNew){ var sec = D.querySelector('#pt-ed-body .ed-t[data-k="' + groupKey + '"]'); if(sec) sec.scrollIntoView({ block: 'start' }); }
+  }
+  function close(){ $('pt-ed').hidden = true; }
+  $('pt-ed-x').onclick = close;
+  $('pt-ed').addEventListener('click', function(e){ if(e.target === $('pt-ed')) close(); });
+  $('pt-arrange').onclick = function(){ open(U.get().group, false); };
+  $('pt-ed-save').onclick = async function(){
+    sync();
+    var used = {}, bad = '';
+    E.cfg.tiles.forEach(function(t){ used[t.key] = 1; if(t.type === 'group') t.children.forEach(function(k){ if(k.key) used[k.key] = 1; }); });
+    E.cfg.tiles.forEach(function(t){
+      if(!t.name) bad = bad || 'Every main tab needs a name.';
+      if(t.type === 'group') t.children.forEach(function(k){
+        if(!k.name) bad = bad || 'Every tab needs a name (or remove the empty one).';
+        if(k.file && !U.FILE_RE.test(k.file)) bad = bad || '"' + k.file + '" is not a page name — use letters, digits, - or _ and end with .html, e.g. compressed-air.html';
+        if(!k.key){ k.key = slug(k.name, used); used[k.key] = 1; }
+      });
+    });
+    if(bad){ msg(bad); return; }
+    if(!U.valid(E.cfg)){ msg('Something in the layout is not valid — please check the names and pages.'); return; }
+    var b = $('pt-ed-save'); b.disabled = true; b.textContent = 'Saving…';
+    try{ await window.__portalSave(E.cfg); msg('Saved for everyone.', true); setTimeout(close, 700); }
+    catch(e){ msg('Not saved: ' + (e && e.message || e)); }
+    b.disabled = false; b.textContent = 'Save for everyone';
+  };
+  $('pt-ed-reset').onclick = function(){ if(!confirm('Go back to the starting layout (Utility Dashboard · Learning · SOP & SWP · PM · EHS)?\n\nUploaded HTML files are not deleted.')) return; E.cfg = JSON.parse(JSON.stringify(window.PORTAL_DEFAULT)); draw(); msg('Starting layout loaded — tap Save for everyone to keep it.', true); };
+  window.__ptEditor = { open: open, close: close };
 })();
 </script>
 <script>
@@ -1107,24 +1381,28 @@ window.__fxEng && window.__fxEng.register((function(){
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
+const UI = window.__portalUI;
 const $ = id => document.getElementById(id);
 // ?next=wtp.html — a module sent you here to sign in; after signing in you go straight back to it
 let next = new URLSearchParams(location.search).get('next');
-if(!/^([a-z0-9_-]+\/)?[a-z0-9_-]+\.html$/i.test(next || '')) next = null;   // a page on this site only: 'wtp.html' or 'boiler/index.html'
-let nextName = next ? ((window.MODULES.find(m => m.file === next) || {}).name || next) : '';
-function askFor(file){
-  next = file; nextName = (window.MODULES.find(m => m.file === file) || {}).name || file;
+if(!/^([a-z0-9_-]+\/)?[a-z0-9_-]+\.html(\?t=[a-z][a-z0-9]{1,15})?$/i.test(next || '')) next = null;   // a page on this site only: 'wtp.html', 'boiler/index.html' or 'view.html?t=wtp'
+let nextName = next ? UI.nameOf(next) : '';
+function askFor(file, label, key){
+  if(key){ UI.pend(key); next = null; } else next = file;
+  nextName = label || UI.nameOf(file);
   $('pt-sh-t').textContent = 'Sign in to open ' + nextName; $('pt-sh-p').textContent = 'You will go straight to ' + nextName + ' after signing in.'; openSheet(false);
 }
 window.__ptAsk = askFor;
 
 function openSheet(m){ m = m === true ? 'up' : m || 'in'; $('pt-sheet').hidden = false; $('pt-in').hidden = m !== 'in'; $('pt-up').hidden = m !== 'up'; $('pt-chg').hidden = m !== 'chg';
   setTimeout(() => (m === 'up' ? $('pt-name') : m === 'chg' ? ($('pt-cemail').value ? $('pt-cold') : $('pt-cemail')) : $('pt-email')).focus(), 60); }
-function closeSheet(){ $('pt-sheet').hidden = true; if(!auth.currentUser){ next = null; $('pt-sh-t').textContent = 'Sign in'; $('pt-sh-p').textContent = 'One sign-in for every module.'; } ['pt-msg', 'pt-msg2', 'pt-msg3'].forEach(i => { $(i).className = 'pt-msg'; $(i).textContent = ''; }); ['pt-cold', 'pt-cnew', 'pt-cnew2'].forEach(i => { $(i).value = ''; }); if(window.__pwEye) __pwEye.hideAll(); }
+function closeSheet(){ $('pt-sheet').hidden = true; if(!auth.currentUser){ next = null; UI.pend(null); $('pt-sh-t').textContent = 'Sign in'; $('pt-sh-p').textContent = 'One sign-in for every module.'; } ['pt-msg', 'pt-msg2', 'pt-msg3'].forEach(i => { $(i).className = 'pt-msg'; $(i).textContent = ''; }); ['pt-cold', 'pt-cnew', 'pt-cnew2'].forEach(i => { $(i).value = ''; }); if(window.__pwEye) __pwEye.hideAll(); }
 function msg(id, t, ok){ $(id).className = 'pt-msg ' + (ok ? 'ok' : 'err'); $(id).textContent = t; }
 function busy(id, on, label){ const b = $(id); b.disabled = on; b.textContent = on ? 'Please wait…' : label; }
 const nice = e => e.code === 'auth/invalid-credential' ? 'Invalid email or password' : e.code === 'auth/user-not-found' ? 'No account with this email' :
@@ -1201,13 +1479,38 @@ function render(user){
     $('pt-chpw').onclick = () => { $('pt-cemail').value = user.email || ''; openSheet('chg'); };
     $('pt-out').onclick = async () => { await signOut(auth); render(null); };
     $('pt-hint').textContent = 'Signed in — every module opens straight away';
+    loadSignedIn(user);
   } else {
     box.innerHTML = '<span>Not signed in</span><button class="pt-btn" id="pt-sign" type="button">Sign in</button>';
     $('pt-sign').onclick = () => openSheet(false);
     $('pt-hint').textContent = 'Tap a module to open it';
+    UI.setSigned(false, false);
     if(next) askFor(next);
   }
 }
+/* 4.2 · signed in: admin?, the layout saved by an admin, and which tabs have an HTML uploaded into Firebase */
+let loadSeq = 0;
+async function loadSignedIn(user){
+  const seq = ++loadSeq;
+  let admin = false;
+  try{ admin = (await getDoc(doc(db, 'admins', user.uid))).exists(); }catch(e){ admin = false; }
+  if(seq !== loadSeq) return;
+  UI.setSigned(true, admin);
+  try{ const s = await getDoc(doc(db, 'itc_pm', 'portal_config')); if(s.exists()){ const c = JSON.parse((s.data() || {}).json || 'null'); UI.setConfig(c); } }catch(e){}
+  await loadUploads(seq);
+}
+async function loadUploads(seq){
+  const keys = [];
+  UI.get().cfg.tiles.forEach(t => { if(t.type === 'group') t.children.forEach(k => keys.push(k.key)); else if(!t.live) keys.push(t.key); });
+  const up = {};
+  await Promise.all(keys.map(async k => { try{ const d = await getDoc(doc(db, 'itc_pm', k + '_page')); up[k] = d.exists() && !!(d.data() || {}).parts; }catch(e){ up[k] = false; } }));
+  if(seq === undefined || seq === loadSeq) UI.setUploads(up);
+}
+window.__portalSave = async cfg => {
+  const u = auth.currentUser; if(!u) throw new Error('not signed in');
+  await setDoc(doc(db, 'itc_pm', 'portal_config'), { json: JSON.stringify(cfg), v: 1, module: 'portal', updatedBy: u.email || u.uid, updatedAt: new Date().toISOString() });
+  UI.setConfig(cfg); await loadUploads();
+};
 onAuthStateChanged(auth, render);
 </script>
 </body>
