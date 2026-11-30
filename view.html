@@ -139,10 +139,17 @@ const Store = M.Store, HOME = M.home;
 V.admin = M.admin;
 // name / colour of the tab from the layout on the home page (falls back to the uploaded page's own title)
 const TAB = { name: KEY.toUpperCase(), desc: '', c: '', known: KEY === 'ehs' };
+// 4.5 · names of the built-in inside tabs, used when the saved layout does not list the tab (yet)
+window.PORTAL_FALLBACK = [{ type: 'group', children: [
+  { key: 'electrical', name: 'Electrical', desc: 'Solar · RAW power · power trading & wheeling', c: '#facc15' },
+  { key: 'renewable', name: 'Renewable Growth', desc: 'Solar generation vs commitment · renewable share · Complex & FBD', c: '#4ade80' },
+  { key: 'wtp', name: 'WTP', desc: 'Water treatment plant', c: '#38bdf8' }, { key: 'etp', name: 'ETP', desc: 'Effluent treatment plant', c: '#34d399' },
+  { key: 'hvac', name: 'HVAC', desc: 'Chillers · cooling towers · AHUs', c: '#22d3ee' }, { key: 'steam', name: 'Steam', desc: 'Generation, distribution & losses', c: '#a5b4fc' },
+  { key: 'boiler', name: 'Boiler', desc: 'Boiler learning & performance analysis', c: '#fb923c' }] }];
 try{
   const cs = await getDoc(doc(M.db, 'itc_pm', 'portal_config')), cfg = cs.exists() ? JSON.parse((cs.data() || {}).json || 'null') : null;
   const all = []; ((cfg && cfg.tiles) || (window.PORTAL_FALLBACK || [])).forEach(t => { if(t.type === 'group') (t.children || []).forEach(k => all.push(k)); else all.push(t); });
-  const hit = all.find(x => x.key === KEY); if(hit){ TAB.name = hit.name || TAB.name; TAB.desc = hit.desc || ''; TAB.c = hit.c || ''; TAB.known = true; }
+  const hit = all.find(x => x.key === KEY) || (window.PORTAL_FALLBACK[0].children.find(x => x.key === KEY)); if(hit){ TAB.name = hit.name || TAB.name; TAB.desc = hit.desc || ''; TAB.c = hit.c || ''; TAB.known = true; }
 }catch(e){}
 if(KEY === 'ehs' && TAB.name === 'EHS' && !TAB.desc) TAB.desc = 'ITC EHS guidelines · plant operational dashboard';
 function showTab(){ $('e-title').textContent = TAB.name; $('e-sub').textContent = TAB.desc || 'Utilities Command Centre'; document.title = 'ITC Haridwar · ' + TAB.name;

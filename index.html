@@ -113,6 +113,7 @@ a{color:inherit}
 .pt-up{order:2;margin-left:auto;position:relative;z-index:5;display:inline-flex;align-items:center;gap:6px;font:800 10px/1 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;padding:8px 11px;border-radius:999px;color:#fff;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--c) 65%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px -10px var(--c);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s;-webkit-tap-highlight-color:transparent}
 .pt-up:hover,.pt-up:focus-visible{background:color-mix(in srgb,var(--c) 45%,transparent);outline:none}.pt-up:active{transform:scale(.94)}
 @media(max-width:640px){.pt-up{padding:7px 9px;font-size:9.5px}}
+.pt-go{flex-wrap:wrap;row-gap:9px}.pt-up{white-space:nowrap;flex:none}      /* 4.5: on a narrow tile the button takes its own line */
 .pt-add{appearance:none;font:inherit;text-align:left;cursor:pointer;border-style:dashed!important;background:rgba(255,255,255,.02)!important;align-items:flex-start}
 .pt-add .pt-name{font-size:22px}
 .pt-empty{grid-column:1/-1;color:var(--mut);font-size:13px;padding:22px 4px}
@@ -327,7 +328,7 @@ html[data-tfx="full"] .pt-kick::before{transform-origin:0 50%;animation:fx-kick 
     <div class="pt-sec-r"><span id="pt-hint">Tap a module to open it</span><button class="pt-btn pt-arr" id="pt-arrange" type="button" hidden>⚙ Arrange tabs</button></div></div>
   <section class="pt-grid" id="pt-grid" aria-label="Modules"></section>
 
-  <footer class="pt-foot"><span>Portal 4.4 · one site, one Firebase, one sign-in for all modules</span><span class="pt-foot-r"><button type="button" class="pt-fxb" id="pt-fxb" title="3D → Lite → Off (same switch as the PM pages)">✦ Effects</button><a href="./pm-login.html">PM sign-in</a></span></footer>
+  <footer class="pt-foot"><span>Portal 4.5 · one site, one Firebase, one sign-in for all modules</span><span class="pt-foot-r"><button type="button" class="pt-fxb" id="pt-fxb" title="3D → Lite → Off (same switch as the PM pages)">✦ Effects</button><a href="./pm-login.html">PM sign-in</a></span></footer>
 </div>
 
 <div class="pt-sheet" id="pt-sheet" hidden>
@@ -814,9 +815,10 @@ html[data-tfx="full"] .pt-kick::before{transform-origin:0 50%;animation:fx-kick 
      3. otherwise it shows "Coming soon".
    Admins change the inside tabs with ⚙ Arrange tabs (saved in Firebase: itc_pm/portal_config). The list below is
    the starting layout, used until an admin saves one. */
-window.PORTAL_DEFAULT = { v: 2, tiles: [
+window.PORTAL_DEFAULT = { v: 3, tiles: [
   { key: 'utility', type: 'group', name: 'Utility Dashboard', desc: '', c: '#38bdf8', icon: 'grid', children: [
     { key: 'electrical', name: 'Electrical', desc: 'Solar · RAW power · power trading & wheeling', file: 'electrical.html', c: '#facc15', icon: 'bolt' },
+    { key: 'renewable', name: 'Renewable Growth', desc: 'Solar generation vs commitment · renewable share · Complex & FBD', file: 'renewable.html', c: '#4ade80', icon: 'sun' },
     { key: 'wtp', name: 'WTP', desc: 'Water treatment plant', file: 'wtp.html', c: '#38bdf8', icon: 'drop' },
     { key: 'etp', name: 'ETP', desc: 'Effluent treatment plant', file: 'etp.html', c: '#34d399', icon: 'flask' },
     { key: 'hvac', name: 'HVAC', desc: 'Chillers · cooling towers · AHUs', file: 'hvac.html', c: '#22d3ee', icon: 'snow' },
@@ -842,16 +844,17 @@ window.PORTAL_ICONS = {
   chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',
   wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
   fuel: '<path d="M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M3 21h12M14 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 7h4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   cap: '<path d="M2 9.5 12 4l10 5.5L12 15z"/><path d="M6 11.7V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.3M22 9.5V15"/>',
   dot: '<circle cx="12" cy="12" r="7"/>'
 };
-window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', '#fb923c', '#c084fc', '#f472b6', '#2dd4bf', '#00d9ff'];
+window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#4ade80', '#34d399', '#22d3ee', '#a5b4fc', '#fb923c', '#c084fc', '#f472b6', '#2dd4bf', '#00d9ff'];
 (function(){
   'use strict';
   var D = document, grid = D.getElementById('pt-grid'), I = window.PORTAL_ICONS;
   var S = { cfg: null, files: {}, uploads: {}, upLoaded: false, signed: null, admin: false, group: null, pending: null };
   var status = {};
-  window.__portal = { status: status, version: '4.4', user: undefined };
+  window.__portal = { status: status, version: '4.5', user: undefined };
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(html, ms){ var t = D.getElementById('pt-toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(t.__h); t.__h = setTimeout(function(){ t.classList.remove('on'); }, ms || 4200); }
   window.__ptToast = toast;
@@ -873,6 +876,12 @@ window.PORTAL_COLOURS = ['#38bdf8', '#facc15', '#34d399', '#22d3ee', '#a5b4fc', 
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function migrate(c){
     try{ if(c && (+c.v || 1) < 2){ c.tiles.forEach(function(t){ if(t.key === 'learning' && t.type === 'group' && t.name === 'Learning'){ t.name = 'Utility Academy'; if(!t.desc) t.desc = 'Learn the plant — principles, performance & troubleshooting'; if(t.icon === 'book') t.icon = 'cap'; } }); c.v = 2; } }catch(e){}
+    // 4.5 · layouts saved before get the new Renewable Growth tab once, right after Electrical (removed later by an admin → stays removed)
+    try{ if(c && (+c.v || 1) < 3){
+      var has = c.tiles.some(function(t){ return t.key === 'renewable' || (t.children || []).some(function(k){ return k.key === 'renewable'; }); });
+      var g = c.tiles.filter(function(t){ return t.type === 'group' && t.key === 'utility'; })[0] || c.tiles.filter(function(t){ return t.type === 'group' && (t.children || []).some(function(k){ return k.key === 'electrical'; }); })[0];
+      if(!has && g){ var at = g.children.map(function(k){ return k.key; }).indexOf('electrical'); g.children.splice(at < 0 ? g.children.length : at + 1, 0, { key: 'renewable', name: 'Renewable Growth', desc: 'Solar generation vs commitment · renewable share · Complex & FBD', file: 'renewable.html', c: '#4ade80', icon: 'sun' }); }
+      c.v = 3; } }catch(e){}
     return c;
   }
   function initial(){ try{ var c = JSON.parse(lsGet('pt-config') || 'null'); if(valid(c)) return migrate(c); }catch(e){} return JSON.parse(JSON.stringify(window.PORTAL_DEFAULT)); }
